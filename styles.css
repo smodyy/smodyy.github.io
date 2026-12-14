@@ -127,12 +127,13 @@ p { margin: 0; line-height: 1.65; }
   position: absolute;
   left: 0;
   top: 0;
-  width: 36px;
-  height: 45px;
+  width: 48px;
+  height: 60px;
   overflow: visible;
-  transform: translate(-18px, -2px);
-  transform-origin: 18px 2px;
-  filter: drop-shadow(2px 3px 0 rgba(11, 18, 32, 0.18));
+  display: block;
+  transform: translate(-24px, -3px);
+  transform-origin: 24px 3px;
+  filter: drop-shadow(2px 3px 0 rgba(11, 18, 32, 0.2));
 }
 
 .hand-grab { display: none; }
@@ -141,7 +142,7 @@ p { margin: 0; line-height: 1.65; }
 .cursor.is-grab .hand-grab { display: block; }
 
 .cursor.is-down .hand {
-  transform: translate(-18px, 4px) rotate(8deg) scale(0.92);
+  transform: translate(-24px, 4px) rotate(8deg) scale(0.9);
 }
 
 .site-header {

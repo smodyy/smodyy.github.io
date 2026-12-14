@@ -143,15 +143,15 @@
 
   var cursor = el("div", { class: "cursor", "aria-hidden": "true" });
   cursor.innerHTML = ''
-    + '<svg class="hand hand-point" viewBox="0 0 32 40" aria-hidden="true">'
-    + '<path fill="#fff" d="M13 1h6l1 15 7 3-2 12H8L6 19l7-3z"/>'
-    + '<path fill="#00AAFF" d="M14 3h4l1 13 5 2-1 8H10l-1-8 5-2z"/>'
-    + '<path fill="#77CCFF" d="M15 3h2v10h-2z"/>'
+    + '<svg class="hand hand-point" viewBox="0 0 64 80" aria-hidden="true">'
+    + '<path fill="#ffffff" stroke="#0B1220" stroke-width="2.5" stroke-linejoin="round" d="M28 3h10v22h8l3 8v12c0 10-8 16-18 16h-4c-10 0-16-6-16-16V33l6-6h7V3z"/>'
+    + '<path fill="#00AAFF" d="M31 7h5v20h6l2 6v10c0 7-5 11-12 11h-2c-7 0-11-4-11-11V33l4-4h6V7z"/>'
+    + '<path fill="#77CCFF" d="M32 7h3v16h-3z"/>'
     + '</svg>'
-    + '<svg class="hand hand-grab" viewBox="0 0 32 40" aria-hidden="true">'
-    + '<path fill="#fff" d="M7 12h18v16H9l-2-8z"/>'
-    + '<path fill="#00AAFF" d="M9 14h14v12H11l-1-6z"/>'
-    + '<path fill="#77CCFF" d="M12 14h3v8h-3zM17 14h3v8h-3z"/>'
+    + '<svg class="hand hand-grab" viewBox="0 0 64 80" aria-hidden="true">'
+    + '<path fill="#ffffff" stroke="#0B1220" stroke-width="3" d="M10 28h44v34c0 6-6 10-14 10H22c-8 0-14-4-14-12z"/>'
+    + '<path fill="#00AAFF" d="M14 32h36v26c0 4-4 7-10 7H24c-6 0-10-3-10-8z"/>'
+    + '<path fill="#77CCFF" d="M18 32h6v16h-6zM28 32h6v16h-6zM38 32h6v16h-6z"/>'
     + '</svg>';
   root.appendChild(cursor);
 
