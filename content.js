@@ -15,7 +15,6 @@ const SITE = {
 
   fullName: "Oleh Maksymov",
 
-  // Рядок під ім'ям. Знак | ділить його на дві частини.
   positioning: "X & community growth | web3, with a spreadsheet",
 
   openToWork: "Open to work",
@@ -33,9 +32,9 @@ const SITE = {
 
   avatar: {
     src: "mascot.png",
-    alt: "Plush smody mascot, seen from the back in a pink shirt",
-    width: 811,
-    height: 1093
+    alt: "Plush smody mascot with both arms up, pink shirt, seen from the back",
+    width: 857,
+    height: 1084
   },
 
   contact: {
@@ -63,40 +62,40 @@ const SITE = {
 
   about: {
     eyebrow: "About",
-    title: "The account, and the person who actually runs it.",
+    title: "The person behind the account.",
     paragraphs: [
-      "I'm Oleh Maksymov. On X that's smody. Poland, CET. Remote. I answer when the timeline is awake, which is the polite version of flexible hours.",
-      "The account is mine end to end: the voice, the weekly plan, the sheet, the lists. NFT and Solana are the room I actually sit in.",
-      "March to November 2026 I was community manager at Duel Duck. Discord, tickets, and the ambassador program. Just me. No 12-person community slide."
+      "I'm Oleh. On X, smody. Poland, CET, remote, and awake when the timeline is.",
+      "The account is mine: voice, weekly plan, the sheet, the lists. NFT and Solana.",
+      "Mar to Nov 2026, community manager at Duel Duck. Discord, tickets, ambassadors. Solo."
     ]
   },
 
   services: {
     eyebrow: "What I do",
-    title: "The work, without the agency fog.",
+    title: "No agency fog.",
     items: [
       {
         title: "X growth & ghostwriting",
-        text: "I run an account like it's a product. Voice, a week of posts, lists, then the numbers. Same job for founders who are tired of tweeting into a void."
+        text: "Voice, a week of posts, lists, then the numbers. Mine, and for founders."
       },
       {
         title: "Community / Discord",
-        text: "Chat, tickets, and the people who stay after the announcement. That was the Duel Duck day job."
+        text: "Chat, tickets, the people who stay. That was Duel Duck."
       },
       {
         title: "Ambassador programs",
-        text: "Tasks, a review, an update the server can see, and one person they can ping. I was that person. Solo."
+        text: "Tasks, a review, one person they can ping. That was me."
       },
       {
-        title: "Campaign posts & AI video",
-        text: "Campaign posts with creator agencies. MMIX Activation was one. If the post needs a video, I make it with AI tools."
+        title: "Campaigns & AI video",
+        text: "Agency posts, including MMIX. Video too, with AI tools."
       }
     ]
   },
 
   experience: {
     eyebrow: "Experience",
-    title: "Where this already happened.",
+    title: "Already done.",
     items: [
       {
         role: "Community Manager",
@@ -105,11 +104,9 @@ const SITE = {
         dates: "Mar 2026 - Nov 2026",
         context: "Web3 project",
         points: [
-          "Discord chat, tickets, and the day-to-day of people who actually talk.",
-          "Ran the ambassador program solo. I was the point of contact.",
-          "Designed the tasks, reviewed the work, posted the updates.",
-          "Owned the results and the spend, and reported back to the team.",
-          "The bridge between the team, the ambassadors, and the server."
+          "Discord, tickets, and the people who actually talk.",
+          "Ran the ambassador program solo.",
+          "Tasks, reviews, updates, and the report back."
         ]
       },
       {
@@ -119,33 +116,32 @@ const SITE = {
         dates: "Dec 2024 - now",
         context: "NFT and Solana",
         points: [
-          "Run the account end to end.",
-          "Plan the week, then change it when the replies disagree.",
-          "Track it in a sheet. Guessing is not a strategy.",
-          "Talk to founders and project teams like a person, not a pitch deck."
+          "The account, end to end.",
+          "Plan the week, then fix it when the replies disagree.",
+          "Tracked in a sheet. Guessing is not a strategy."
         ]
       }
     ]
   },
 
   // Навички. Нова картка: скопіюйте { title, text }.
-  // Коротко. Без вигаданих цифр. Figma і Canva можна лишати одним рядком.
+  // Коротко. Без вигаданих цифр.
   skills: {
     eyebrow: "Skills",
-    title: "What I use when the post has to land.",
+    title: "Break the glass.",
     hint: "Keep scrolling",
     items: [
       {
         title: "Tables and tracking",
-        text: "The sheet is the job. Posts, replies, which accounts moved. If it isn't in the table, I'm guessing, and I don't like guessing."
+        text: "The sheet. If it isn't written down, I'm guessing."
       },
       {
         title: "The right people",
-        text: "I don't spray follows. Lists, niches, countries. The people who should be in the room."
+        text: "Lists, niches, countries. Not a follow spray."
       },
       {
         title: "Content for that room",
-        text: "Written for one reader. NFT, Solana, founders. Not for 'the timeline' as a personality type."
+        text: "One reader. NFT, Solana, founders."
       },
       {
         title: "Figma and Canva",
@@ -153,19 +149,19 @@ const SITE = {
       },
       {
         title: "AI agents",
-        text: "Agents do the slow pass: sort, research, a first draft. What ships is still my call."
+        text: "They draft and sort. I decide what ships."
       },
       {
         title: "AI video",
-        text: "I make videos with AI tools. Short, on brief, not a film-school thesis."
+        text: "Short videos with AI tools. On brief."
       },
       {
         title: "Community marketing",
-        text: "Discord, ambassadors, the daily noise that keeps a server alive. I've run that solo."
+        text: "Discord and ambassadors. I've run it solo."
       },
       {
         title: "X growth",
-        text: "The account itself. A voice, a week of posts, then the numbers tell me what was a waste."
+        text: "The account. Then the numbers say what flopped."
       }
     ]
   },
@@ -178,9 +174,9 @@ const SITE = {
     revealLabel: "see numbers",
     meme: {
       src: "mascot.png",
-      alt: "Plush smody mascot, seen from the back in a pink shirt",
-      width: 811,
-      height: 1093,
+      alt: "Plush smody mascot with both arms up, pink shirt, seen from the back",
+      width: 857,
+      height: 1084,
       caption: "fine. the receipts."
     },
     stats: [
@@ -193,26 +189,26 @@ const SITE = {
 
   process: {
     eyebrow: "How I work",
-    title: "A loop, then the people in the server.",
+    title: "A short loop.",
     items: [
       {
-        title: "The week, then the replies",
-        text: "Plan the week. Read what came back. Change next week. Revolutionary, I know."
+        title: "Week, then replies",
+        text: "Plan it. Read what came back. Change next week."
       },
       {
-        title: "An audience with an address",
-        text: "Lists by country, niche, and who should actually see it. Growth with an address, not a vibe."
+        title: "An address, not a vibe",
+        text: "Country, niche, and who should actually see it."
       },
       {
         title: "Discord first",
-        text: "Chat and tickets before the strategy doc. The community is the people in the server."
+        text: "The community is the people in the server."
       },
       {
         title: "One owner",
-        text: "Ambassador tasks, a review, an update the server can see, and a report back to the team."
+        text: "Tasks, a review, a public update, a report."
       }
     ],
-    toolsNote: "Stills in Figma or Canva. If a post needs a video, I make it with AI tools.",
+    toolsNote: "Stills in Figma or Canva. Video, when it needs one, with AI tools.",
     pricing: "Scope and pricing are agreed per project."
   },
 
@@ -225,7 +221,7 @@ const SITE = {
   contactBlock: {
     eyebrow: "Contact",
     title: "Open to work.",
-    text: "Poland, CET. Remote, flexible hours. X growth, ghostwriting, Discord, ambassador programs, campaign posts, and AI video when the post needs to move.",
+    text: "Poland, CET. Remote. X, Discord, ambassadors, campaigns, and AI video.",
     pricing: "Scope and pricing are agreed per project."
   },
 
