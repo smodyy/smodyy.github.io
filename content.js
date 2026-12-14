@@ -1,28 +1,12 @@
 // Увесь видимий текст сайту — у цьому файлі.
 // Міняйте слова в лапках. Не видаляйте коми, лапки та дужки { } [ ].
-// Після збереження на GitHub сайт оновиться приблизно за хвилину.
-//
-// Хендл X: smodyyy. Посилання збирається саме: https://x.com/smodyyy
-// Адреса сайту (GitHub) інша: https://smodyy.github.io — це поле siteUrl.
-// Бренд на сторінці лише smody. Не додавайте друге ім'я в дужках.
-// Не пишіть, що пости лише текст або що відео не робите.
+// Бренд лише smody. Хендл X: smodyyy.
+// Картинку фіналу можна замінити: ending.src, файл у корені репозиторію.
 
 const SITE = {
   siteUrl: "https://smodyy.github.io",
-
   brand: "smody",
-  displayName: "smody",
-
   fullName: "Oleh Maksymov",
-
-  positioning: "X & community growth | web3, with a spreadsheet",
-
-  openToWork: "Open to work",
-
-  location: "Poland (CET)",
-  availability: "Remote",
-  hours: "Flexible hours",
-
   xHandle: "smodyyy",
 
   meta: {
@@ -30,213 +14,91 @@ const SITE = {
     description: "Oleh Maksymov (smody). X growth, ghostwriting, Discord, ambassador programs, campaign posts, and AI video. Remote from Poland (CET). Open to work."
   },
 
-  avatar: {
-    src: "mascot.png",
-    alt: "Plush smody mascot with both arms up, pink shirt, seen from the back",
-    width: 857,
-    height: 1084
+  intro: {
+    hello: "heyyyy, i'm smodyyyy",
+    hint: "click the empty space",
+    mascot: "mascot.png",
+    alt: "smody, a cartoon with glitchy black hair, big eyes, and a pink shirt, pointing at himself"
   },
 
-  contact: {
-    xLabel: "X",
-    telegramUrl: "https://t.me/smoooody",
-    telegramLabel: "Telegram",
-    discord: "smodyyy",
-    discordLabel: "Discord",
-    discordCopied: "Copied",
-    email: "smodycontct@gmail.com",
-    emailLabel: "Email",
-    cvFile: "cv.pdf",
-    cvLabel: "Download CV",
-    cvMeta: "PDF"
-  },
-
-  nav: [
-    { label: "About", href: "#about" },
-    { label: "Work", href: "#work" },
-    { label: "Experience", href: "#experience" },
-    { label: "Skills", href: "#skills" },
-    { label: "Proof", href: "#proof" },
-    { label: "Contact", href: "#contact" }
+  folders: [
+    { id: "skills", label: "Skills" },
+    { id: "work", label: "Work" },
+    { id: "proof", label: "Proof" },
+    { id: "contact", label: "Contact" },
+    { id: "about", label: "About" }
   ],
 
-  about: {
-    eyebrow: "About",
-    title: "The person behind the account.",
-    paragraphs: [
-      "I'm Oleh. On X, smody. Poland, CET, remote, and awake when the timeline is.",
-      "The account is mine: voice, weekly plan, the sheet, the lists. NFT and Solana.",
-      "Mar to Nov 2026, community manager at Duel Duck. Discord, tickets, ambassadors. Solo."
-    ]
-  },
-
-  services: {
-    eyebrow: "What I do",
-    title: "No agency fog.",
-    items: [
-      {
-        title: "X growth & ghostwriting",
-        text: "Voice, a week of posts, lists, then the numbers. Mine, and for founders."
-      },
-      {
-        title: "Community / Discord",
-        text: "Chat, tickets, the people who stay. That was Duel Duck."
-      },
-      {
-        title: "Ambassador programs",
-        text: "Tasks, a review, one person they can ping. That was me."
-      },
-      {
-        title: "Campaigns & AI video",
-        text: "Agency posts, including MMIX. Video too, with AI tools."
-      }
-    ]
-  },
-
-  experience: {
-    eyebrow: "Experience",
-    title: "Already done.",
-    items: [
-      {
-        role: "Community Manager",
-        org: "Duel Duck",
-        useHandle: false,
-        dates: "Mar 2026 - Nov 2026",
-        context: "Web3 project",
-        points: [
-          "Discord, tickets, and the people who actually talk.",
-          "Ran the ambassador program solo.",
-          "Tasks, reviews, updates, and the report back."
-        ]
-      },
-      {
-        role: "Own X account",
-        org: "",
-        useHandle: true,
-        dates: "Dec 2024 - now",
-        context: "NFT and Solana",
-        points: [
-          "The account, end to end.",
-          "Plan the week, then fix it when the replies disagree.",
-          "Tracked in a sheet. Guessing is not a strategy."
-        ]
-      }
-    ]
-  },
-
-  // Навички. Нова картка: скопіюйте { title, text }.
-  // Коротко. Без вигаданих цифр.
   skills: {
-    eyebrow: "Skills",
-    title: "Break the glass.",
-    hint: "Keep scrolling",
+    title: "Skills",
     items: [
-      {
-        title: "Tables and tracking",
-        text: "The sheet. If it isn't written down, I'm guessing."
-      },
-      {
-        title: "The right people",
-        text: "Lists, niches, countries. Not a follow spray."
-      },
-      {
-        title: "Content for that room",
-        text: "One reader. NFT, Solana, founders."
-      },
-      {
-        title: "Figma and Canva",
-        text: "Figma. Canva."
-      },
-      {
-        title: "AI agents",
-        text: "They draft and sort. I decide what ships."
-      },
-      {
-        title: "AI video",
-        text: "Short videos with AI tools. On brief."
-      },
-      {
-        title: "Community marketing",
-        text: "Discord and ambassadors. I've run it solo."
-      },
-      {
-        title: "X growth",
-        text: "The account. Then the numbers say what flopped."
-      }
+      { name: "Google Sheets", caption: "Yep, I like boring things. Boring things always win, iykyk." },
+      { name: "The right people", caption: "I don't spray follows. I build the room, then I walk into it." },
+      { name: "Content for those people", caption: "One reader. NFT, Solana, founders. Not the timeline as a personality." },
+      { name: "Figma", caption: "When the post needs to look like someone cared." },
+      { name: "Canva", caption: "The fast one. Same day. Still on brief." },
+      { name: "AI agents", caption: "They sort and draft. I still decide what ships." },
+      { name: "AI video", caption: "Short, on brief. Not a film-school thesis." },
+      { name: "Community marketing", caption: "Discord and ambassadors. I've run that solo." },
+      { name: "X growth", caption: "The account. Then the numbers tell me what was a waste." }
+    ]
+  },
+
+  work: {
+    title: "Work",
+    items: [
+      { name: "X growth & ghostwriting", caption: "Voice, a week of posts, lists, then the sheet. For my account and for founders." },
+      { name: "Community / Discord", caption: "Chat, tickets, the people who stay. That was the Duel Duck day job." },
+      { name: "Ambassador programs", caption: "Tasks, a review, one person they can ping. Solo." },
+      { name: "Campaigns & AI video", caption: "Agency posts, including MMIX. If it needs a video, I make it with AI tools." },
+      { name: "Duel Duck", caption: "Community manager, Mar 2026 to Nov 2026. No 12-person slide." },
+      { name: "Own X account", caption: "Dec 2024 and counting. NFT and Solana. The sheet stays open." }
     ]
   },
 
   proof: {
-    eyebrow: "Proof",
-    title: "The numbers, since you asked.",
-    asOf: "14 Dec 2026",
-    note: "Followers are the live count on 14 Dec 2026. Views, likes, and replies are the median per original post, across 71 originals from 14 Nov 2026 to 14 Dec 2026.",
-    revealLabel: "see numbers",
-    meme: {
-      src: "mascot.png",
-      alt: "Plush smody mascot with both arms up, pink shirt, seen from the back",
-      width: 857,
-      height: 1084,
-      caption: "fine. the receipts."
-    },
-    stats: [
-      { value: "5,146", label: "Followers" },
-      { value: "~860", label: "Median views" },
-      { value: "~84", label: "Median likes" },
-      { value: "~52", label: "Median replies" }
+    title: "Proof",
+    note: "Followers are the live count on 14 Dec 2026. The rest are medians per original post, 71 originals, 14 Nov 2026 to 14 Dec 2026.",
+    items: [
+      { name: "5,146 followers", caption: "The live count. Not a screenshot from a good week." },
+      { name: "~860 median views", caption: "Median, not the one post I would brag about." },
+      { name: "~84 median likes", caption: "Same window. Boring on purpose, which is the point." },
+      { name: "~52 median replies", caption: "People talk back. That's the number I actually watch." }
     ]
   },
 
-  process: {
-    eyebrow: "How I work",
-    title: "A short loop.",
+  contact: {
+    title: "Contact",
     items: [
-      {
-        title: "Week, then replies",
-        text: "Plan it. Read what came back. Change next week."
-      },
-      {
-        title: "An address, not a vibe",
-        text: "Country, niche, and who should actually see it."
-      },
-      {
-        title: "Discord first",
-        text: "The community is the people in the server."
-      },
-      {
-        title: "One owner",
-        text: "Tasks, a review, a public update, a report."
-      }
-    ],
-    toolsNote: "Stills in Figma or Canva. Video, when it needs one, with AI tools.",
-    pricing: "Scope and pricing are agreed per project."
+      { name: "X", caption: "@smodyyy. The account.", href: "https://x.com/smodyyy" },
+      { name: "Telegram", caption: "smoooody. Yes, that many o's.", href: "https://t.me/smoooody" },
+      { name: "Email", caption: "smodycontct@gmail.com", href: "mailto:smodycontct@gmail.com" },
+      { name: "Discord", caption: "smodyyy. This one copies the name.", copy: "smodyyy" },
+      { name: "CV", caption: "The formal version, if you want it.", href: "cv.pdf" }
+    ]
   },
 
-  languages: {
-    eyebrow: "Languages",
-    title: "Languages",
-    items: ["English", "Ukrainian", "Polish", "Russian"]
+  about: {
+    title: "About",
+    items: [
+      { name: "Oleh Maksymov", caption: "Poland, CET. Remote. Awake when the timeline is." },
+      { name: "smody", caption: "That's the name on X. NFT and Solana are the room." },
+      { name: "Open to work", caption: "Scope and pricing are agreed per project. I don't invent a rate card." }
+    ]
   },
 
-  contactBlock: {
-    eyebrow: "Contact",
-    title: "Open to work.",
-    text: "Poland, CET. Remote. X, Discord, ambassadors, campaigns, and AI video.",
-    pricing: "Scope and pricing are agreed per project."
-  },
-
-  footer: {
-    line: "Oleh Maksymov"
+  ending: {
+    src: "ending.png",
+    alt: "smody lying down, holding a green energy drink can",
+    line: "And yeah, I value my reputation, so your reputation matters to me too, because my reputation depends on your reputation, and your reputation depends on my reputation..."
   },
 
   ui: {
+    back: "Close",
     skip: "Skip to content",
-    menu: "Menu",
-    close: "Close",
-    navLabel: "Sections",
     cursorOpen: "open",
     cursorView: "view",
     cursorCopy: "copy",
-    poke: "Poke the mascot"
+    copied: "Copied"
   }
 };
