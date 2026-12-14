@@ -4,12 +4,12 @@
   if (typeof SITE !== "object" || SITE === null) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(pointer: fine)").matches
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches
     || window.matchMedia("(any-pointer: fine)").matches;
-  var sawMouse = finePointer;
+  var sawMouse = finePointer && !window.matchMedia("(pointer: coarse)").matches;
   var SVG = "http://www.w3.org/2000/svg";
   if (!reduce) document.documentElement.classList.add("motion");
-  if (finePointer && !reduce) document.documentElement.classList.add("has-cursor");
+  if (sawMouse && !reduce) document.documentElement.classList.add("has-cursor");
 
   function t(value) {
     return value == null ? "" : String(value);
@@ -121,24 +121,9 @@
     return svg;
   }
 
-  function titleNode(text) {
-    var words = t(text).trim().split(/\s+/);
-    var h2 = el("h2");
-    if (words.length < 2) {
-      h2.textContent = t(text);
-      return h2;
-    }
-    var last = words.pop();
-    h2.appendChild(document.createTextNode(words.join(" ") + " "));
-    h2.appendChild(el("em", { text: last }));
-    return h2;
-  }
-
-  function slotCard(cls) {
-    var slot = el("div", { class: "slot" });
-    var card = el("article", { class: "window surface " + cls });
-    slot.appendChild(card);
-    return { slot: slot, card: card };
+  function corner(node) {
+    node.appendChild(el("span", { class: "px-corner", "aria-hidden": "true" }));
+    return node;
   }
 
   var ui = SITE.ui || {};
@@ -190,21 +175,16 @@
 
   var root = document.createDocumentFragment();
   root.appendChild(el("a", { class: "skip", href: "#main", text: ui.skip || "Skip to content" }));
-  root.appendChild(el("div", { class: "orb orb-a", "aria-hidden": "true" }));
-  root.appendChild(el("div", { class: "orb orb-b", "aria-hidden": "true" }));
   var pixels = el("canvas", { class: "pixels", "aria-hidden": "true" });
   root.appendChild(pixels);
-  root.appendChild(el("div", { class: "grain", "aria-hidden": "true" }));
 
   var cursor = el("div", { class: "cursor", "aria-hidden": "true" });
-  var cursorRing = el("div", { class: "cursor-ring" });
-  var cursorLabel = el("span", { class: "cursor-label" });
-  cursorRing.appendChild(cursorLabel);
-  cursor.appendChild(cursorRing);
+  var cursorBox = el("span", { class: "cursor-box" });
+  cursor.appendChild(cursorBox);
   root.appendChild(cursor);
 
   var header = el("header", { class: "site-header" });
-  var pill = el("div", { class: "nav-pill" });
+  var pill = el("div", { class: "nav-pill solid" });
   pill.appendChild(el("a", { class: "logo", href: "#top", text: SITE.brand || "smody", "data-cursor": "" }));
   var nav = el("nav", { id: "site-nav", class: "nav-links", "aria-label": ui.navLabel || "Sections" });
   arr(SITE.nav).forEach(function (item) {
@@ -234,72 +214,49 @@
   var hero = el("section", { class: "hero", id: "top" });
   var stage = el("div", { class: "hero-stage" });
 
-  var nameFloat = el("div", { class: "float hero-main", "data-depth": "0.03", "data-px": "10" });
-  var nameSlot = el("div", { class: "slot" });
-  var nameCard = el("div", { class: "window surface hero-card" });
+  var heroCopy = el("div", { class: "hero-copy solid" });
   var h1 = el("h1");
   h1.appendChild(el("span", { class: "word", text: SITE.displayName || SITE.brand || "smody" }));
-  nameCard.appendChild(h1);
+  heroCopy.appendChild(h1);
   var position = el("p", { class: "position" });
   splitPosition(SITE.positioning).forEach(function (part, index) {
     if (index > 0) position.appendChild(el("span", { class: "position-dot", "aria-hidden": "true" }));
     if (index === 0) position.appendChild(el("span", { text: part }));
     else position.appendChild(el("em", { text: part }));
   });
-  nameCard.appendChild(position);
-  nameCard.appendChild(el("p", { class: "full-name", text: SITE.fullName }));
-  nameCard.appendChild(actions());
-  nameSlot.appendChild(nameCard);
-  nameFloat.appendChild(nameSlot);
+  heroCopy.appendChild(position);
+  heroCopy.appendChild(el("p", { class: "full-name", text: SITE.fullName }));
+  heroCopy.appendChild(actions());
 
   var hanger = el(reduce ? "div" : "button", {
     class: "hanger",
     type: reduce ? null : "button",
-    "aria-label": reduce ? null : (ui.poke || "Poke the mascot") + ". " + t(avatar.alt)
+    "aria-label": reduce ? null : (ui.poke || "Poke the mascot")
   });
   if (reduce) hanger.setAttribute("aria-hidden", "true");
-  hanger.appendChild(el("span", { class: "string", "aria-hidden": "true" }));
+  hanger.appendChild(el("span", { class: "string s1", "aria-hidden": "true" }));
+  hanger.appendChild(el("span", { class: "string s2", "aria-hidden": "true" }));
   var plush = el("span", { class: "plush" });
   plush.appendChild(el("img", {
     class: "hang-img",
     src: safeSrc(avatar.src) || "mascot.png",
     alt: "",
-    width: avatar.width || 278,
-    height: avatar.height || 394
+    width: avatar.width || 811,
+    height: avatar.height || 1093
   }));
-  plush.appendChild(el("span", { class: "plush-shade", "aria-hidden": "true" }));
   hanger.appendChild(plush);
-  var floor = el("span", { class: "floor", "aria-hidden": "true" });
-  hanger.appendChild(floor);
 
-  var whereFloat = el("div", { class: "float slip-a", "data-depth": "0.06", "data-px": "16" });
-  var whereSlot = el("div", { class: "slot" });
-  var whereCard = el("div", { class: "window surface slip-card" });
-  whereCard.appendChild(el("p", { class: "slip-kicker", text: "Where" }));
+  var chipCard = corner(el("aside", { class: "window tilt solid side-card" }));
+  chipCard.appendChild(el("p", { class: "kicker", text: "Where" }));
   var chips = el("ul", { class: "chips" });
   [SITE.location, SITE.availability, SITE.hours].forEach(function (chip) {
     if (t(chip).trim()) chips.appendChild(el("li", { class: "chip", text: chip }));
   });
-  whereCard.appendChild(chips);
-  whereSlot.appendChild(whereCard);
-  whereFloat.appendChild(whereSlot);
+  chipCard.appendChild(chips);
 
-  var preview = arr(SITE.services && SITE.services.items)[0] || null;
-  var noteFloat = el("div", { class: "float slip-b", "data-depth": "-0.04", "data-px": "12" });
-  var noteSlot = el("div", { class: "slot" });
-  var noteCard = el("div", { class: "window surface slip-card" });
-  if (preview) {
-    noteCard.appendChild(el("p", { class: "slip-kicker", text: "01" }));
-    noteCard.appendChild(el("h2", { text: preview.title }));
-    noteCard.appendChild(el("p", { text: preview.text }));
-  }
-  noteSlot.appendChild(noteCard);
-  noteFloat.appendChild(noteSlot);
-
-  stage.appendChild(nameFloat);
+  stage.appendChild(heroCopy);
   stage.appendChild(hanger);
-  stage.appendChild(whereFloat);
-  if (preview) stage.appendChild(noteFloat);
+  stage.appendChild(chipCard);
   hero.appendChild(stage);
   main.appendChild(hero);
 
@@ -307,9 +264,10 @@
     var node = el("section", { class: "section", id: id });
     var wrap = el("div", { class: "wrap" });
     if (data) {
-      var head = el("div", { class: "window window-head" });
+      var head = corner(el("div", { class: "window window-head solid" }));
       head.appendChild(el("p", { class: "eyebrow", text: (num ? num + "  " : "") + t(data.eyebrow) }));
-      head.appendChild(titleNode(data.title));
+      var h2 = el("h2", { text: data.title });
+      head.appendChild(h2);
       wrap.appendChild(head);
     }
     if (extra) wrap.appendChild(extra);
@@ -317,31 +275,29 @@
     return node;
   }
 
-  var aboutBody = el("div", { class: "window surface prose" });
+  var aboutBody = corner(el("div", { class: "window tilt solid prose" }));
   arr(SITE.about && SITE.about.paragraphs).forEach(function (paragraph) {
     aboutBody.appendChild(el("p", { text: paragraph }));
   });
-  var aboutSlot = el("div", { class: "slot" });
-  aboutSlot.appendChild(aboutBody);
-  main.appendChild(section("about", "01", SITE.about, aboutSlot));
+  main.appendChild(section("about", "01", SITE.about, aboutBody));
 
   var serviceList = el("div", { class: "services" });
   arr(SITE.services && SITE.services.items).forEach(function (item, index) {
-    var made = slotCard("service");
-    made.card.appendChild(el("span", { class: "idx", text: pad(index + 1) }));
-    made.card.appendChild(el("h3", { text: item.title }));
-    made.card.appendChild(el("p", { text: item.text }));
-    serviceList.appendChild(made.slot);
+    var card = corner(el("article", { class: "window tilt solid service" + (index % 2 ? " blue" : "") }));
+    card.appendChild(el("span", { class: "idx", text: pad(index + 1) }));
+    card.appendChild(el("h3", { text: item.title }));
+    card.appendChild(el("p", { text: item.text }));
+    serviceList.appendChild(card);
   });
   main.appendChild(section("work", "02", SITE.services, serviceList));
 
   var jobs = el("div", { class: "jobs" });
-  arr(SITE.experience && SITE.experience.items).forEach(function (item) {
-    var made = slotCard("job");
+  arr(SITE.experience && SITE.experience.items).forEach(function (item, index) {
+    var card = corner(el("article", { class: "window tilt solid job" + (index % 2 ? " blue" : "") }));
     var side = el("div");
     side.appendChild(el("p", { class: "when", text: item.dates }));
     if (item.context) side.appendChild(el("p", { class: "context", text: item.context }));
-    made.card.appendChild(side);
+    card.appendChild(side);
     var body = el("div");
     body.appendChild(el("h3", { text: item.role }));
     var org = item.useHandle ? xAt() : t(item.org);
@@ -351,39 +307,41 @@
       points.appendChild(el("li", { text: point }));
     });
     body.appendChild(points);
-    made.card.appendChild(body);
-    jobs.appendChild(made.slot);
+    card.appendChild(body);
+    jobs.appendChild(card);
   });
   main.appendChild(section("experience", "03", SITE.experience, jobs));
 
   var skillsData = SITE.skills || {};
   var pin = el("section", { class: "pin", id: "skills" });
   var sticky = el("div", { class: "pin-sticky" });
-  var pinWrap = el("div", { class: "wrap pin-clip" });
-  var pinHead = el("div", { class: "pin-head" });
+  var pinWrap = el("div", { class: "wrap" });
+  var pinHead = corner(el("div", { class: "window window-head solid" }));
   pinHead.appendChild(el("p", { class: "eyebrow", text: "04  " + t(skillsData.eyebrow) }));
-  pinHead.appendChild(titleNode(skillsData.title));
+  pinHead.appendChild(el("h2", { text: skillsData.title }));
   if (skillsData.hint) pinHead.appendChild(el("p", { class: "pin-hint", text: skillsData.hint }));
   var rail = el("div", { class: "pin-rail", "aria-hidden": "true" });
   var railBar = el("span");
   rail.appendChild(railBar);
   pinHead.appendChild(rail);
   pinWrap.appendChild(pinHead);
-  var skillStage = el("div", { class: "skill-stage" });
+  var scene = el("div", { class: "globe-scene" });
+  var globe = el("div", { class: "globe" });
   arr(skillsData.items).forEach(function (item, index) {
-    var card = el("article", { class: "skill" });
+    var card = corner(el("article", { class: "globe-card solid" + (index % 2 ? " blue" : "") }));
     card.appendChild(el("span", { class: "idx", text: pad(index + 1) }));
     card.appendChild(el("h3", { text: item.title }));
     card.appendChild(el("p", { text: item.text }));
-    skillStage.appendChild(card);
+    globe.appendChild(card);
   });
-  pinWrap.appendChild(skillStage);
+  scene.appendChild(globe);
+  pinWrap.appendChild(scene);
   sticky.appendChild(pinWrap);
   pin.appendChild(sticky);
   main.appendChild(pin);
 
   var proof = SITE.proof || {};
-  var proofCard = el("div", { class: "window proof-card" });
+  var proofCard = corner(el("div", { class: "window solid proof-card" }));
   var see = el("button", {
     type: "button",
     class: "see",
@@ -400,8 +358,8 @@
   memeBlock.appendChild(el("img", {
     src: safeSrc(meme.src) || "mascot.png",
     alt: t(meme.alt),
-    width: meme.width || 278,
-    height: meme.height || 394
+    width: meme.width || 811,
+    height: meme.height || 1093
   }));
   if (meme.caption) memeBlock.appendChild(el("figcaption", { class: "meme-caption", text: meme.caption }));
   reveal.appendChild(memeBlock);
@@ -438,8 +396,8 @@
   var processExtra = el("div");
   var steps = el("ol", { class: "steps" });
   arr(SITE.process && SITE.process.items).forEach(function (item, index) {
-    var li = el("li", { class: "slot" });
-    var card = el("div", { class: "window surface step" });
+    var li = el("li");
+    var card = corner(el("div", { class: "window tilt solid step" + (index % 2 ? " blue" : "") }));
     card.appendChild(el("span", { class: "idx", text: pad(index + 1) }));
     card.appendChild(el("h3", { text: item.title }));
     card.appendChild(el("p", { text: item.text }));
@@ -447,33 +405,35 @@
     steps.appendChild(li);
   });
   processExtra.appendChild(steps);
-  if (SITE.process && SITE.process.toolsNote) processExtra.appendChild(el("p", { class: "window note", text: SITE.process.toolsNote }));
-  if (SITE.process && SITE.process.pricing) processExtra.appendChild(el("p", { class: "window callout", text: SITE.process.pricing }));
+  if (SITE.process && SITE.process.toolsNote) {
+    processExtra.appendChild(corner(el("p", { class: "window solid note", text: SITE.process.toolsNote })));
+  }
+  if (SITE.process && SITE.process.pricing) {
+    processExtra.appendChild(corner(el("p", { class: "window solid callout", text: SITE.process.pricing })));
+  }
   main.appendChild(section("process", "06", SITE.process, processExtra));
 
-  var langSlot = el("div", { class: "slot" });
-  var langList = el("ul", { class: "window surface langs" });
+  var langWrap = corner(el("div", { class: "window solid" }));
+  var langList = el("ul", { class: "langs" });
   arr(SITE.languages && SITE.languages.items).forEach(function (language) {
     langList.appendChild(el("li", { text: language }));
   });
-  langSlot.appendChild(langList);
-  main.appendChild(section("languages", "07", SITE.languages, langSlot));
+  langWrap.appendChild(langList);
+  main.appendChild(section("languages", "07", SITE.languages, langWrap));
 
-  var contactSlot = el("div", { class: "slot" });
-  var contactExtra = el("div", { class: "window surface contact-panel" });
+  var contactExtra = corner(el("div", { class: "window tilt solid contact-panel" }));
   if (SITE.contactBlock && SITE.contactBlock.text) contactExtra.appendChild(el("p", { class: "lead", text: SITE.contactBlock.text }));
   var mail = el("p", { class: "contact-email" });
   mail.appendChild(el("a", { href: "mailto:" + t(contact.email), text: contact.email, "data-cursor": ui.cursorView || "view" }));
   contactExtra.appendChild(mail);
   contactExtra.appendChild(actions());
   if (SITE.contactBlock && SITE.contactBlock.pricing) contactExtra.appendChild(el("p", { class: "callout", text: SITE.contactBlock.pricing }));
-  contactSlot.appendChild(contactExtra);
-  main.appendChild(section("contact", "08", SITE.contactBlock, contactSlot));
+  main.appendChild(section("contact", "08", SITE.contactBlock, contactExtra));
 
   root.appendChild(main);
 
   var footer = el("footer", { class: "site-footer" });
-  var footerInner = el("div", { class: "footer-inner" });
+  var footerInner = el("div", { class: "footer-inner solid" });
   footerInner.appendChild(el("span", { text: SITE.footer && SITE.footer.line }));
   var footerLinks = el("span");
   var footerX = el("a", { href: xUrl(), text: xAt(), "data-cursor": ui.cursorView || "view" });
@@ -504,7 +464,7 @@
   function scrollToId(id) {
     var target = document.getElementById(id);
     if (!target) return;
-    if (lenis) lenis.scrollTo(target, { offset: -12 });
+    if (lenis) lenis.scrollTo(target, { offset: -96 });
     else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
@@ -545,7 +505,7 @@
   });
 
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 860) closeMenu();
+    if (window.innerWidth > 768) closeMenu();
   });
 
   function copyText(value) {
@@ -597,7 +557,6 @@
     reveal.hidden = false;
     reveal.classList.add("is-in");
     window.setTimeout(function () {
-      reveal.classList.add("is-numbers");
       var nodes = reveal.querySelectorAll("[data-count]");
       if (reduce || !nodes.length) {
         nodes.forEach(function (node) { node.textContent = node.dataset.final || node.textContent; });
@@ -607,9 +566,8 @@
         var parsed = parseStat(node.dataset.final || "");
         if (!parsed) return;
         var start = performance.now();
-        var duration = 1100;
         function frame(now) {
-          var progress = Math.min(1, (now - start) / duration);
+          var progress = Math.min(1, (now - start) / 1100);
           var eased = 1 - Math.pow(1 - progress, 3);
           if (progress < 1) {
             node.textContent = formatCount(parsed, parsed.number * eased);
@@ -620,85 +578,198 @@
         }
         requestAnimationFrame(frame);
       });
-    }, reduce ? 0 : 900);
+    }, reduce ? 0 : 700);
   });
 
-  var mouse = { x: -4000, y: -4000, tx: -4000, ty: -4000 };
-  var skillCards = Array.prototype.slice.call(skillStage.children);
-  var surfaces = Array.prototype.slice.call(document.querySelectorAll(".surface"));
-  surfaces.forEach(function (node) {
-    node._lens = { x: 0, y: 0, s: 1, ox: 50, oy: 50 };
+  var skillCards = Array.prototype.slice.call(globe.children);
+  var tilts = Array.prototype.slice.call(document.querySelectorAll(".tilt"));
+  tilts.forEach(function (node) {
+    node._tilt = { x: 0, y: 0 };
   });
-  var floats = Array.prototype.slice.call(document.querySelectorAll(".float"));
 
+  var mouse = { x: -4000, y: -4000 };
+  var hoverCard = null;
   var bits = [];
+  var solids = [];
   var pxCtx = pixels.getContext("2d", { alpha: true });
-  var palette = [
-    { c: "#F0C9C6", a: 0.95, w: 0.5 },
-    { c: "#E7B4B0", a: 0.92, w: 0.28 },
-    { c: "#E4C16A", a: 0.88, w: 0.14 },
-    { c: "#2A2326", a: 0.22, w: 0.08 }
-  ];
+  var angle = 0;
+  var angVel = 0;
+  var last = performance.now();
+  var lastScroll = window.scrollY || 0;
+  var scrollVel = 0;
+  var loopOn = false;
+  var poked = false;
+
+  function placePixel(bit, w, h) {
+    var edge = Math.random();
+    if (edge < 0.25) {
+      bit.x = Math.random() * w * 0.2;
+      bit.y = Math.random() * h;
+    } else if (edge < 0.5) {
+      bit.x = w * 0.8 + Math.random() * w * 0.2;
+      bit.y = Math.random() * h;
+    } else if (edge < 0.75) {
+      bit.x = Math.random() * w;
+      bit.y = Math.random() * h * 0.16;
+    } else {
+      bit.x = Math.random() * w;
+      bit.y = h * 0.84 + Math.random() * h * 0.16;
+    }
+    bit.vx = 0;
+    bit.vy = 0;
+    bit.life = Math.random();
+    bit.speed = 0.12 + Math.random() * 0.45;
+    bit.s = 16 + Math.floor(Math.random() * 22);
+  }
 
   function rebuildPixels() {
     bits = [];
     var w = window.innerWidth;
     var h = window.innerHeight;
-    var gap = w < 700 ? 46 : 36;
-    var dpr = Math.min(window.devicePixelRatio || 1, finePointer ? 1.35 : 1);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     pixels.width = Math.max(1, Math.round(w * dpr));
     pixels.height = Math.max(1, Math.round(h * dpr));
     pixels.style.width = w + "px";
     pixels.style.height = h + "px";
     if (pxCtx) pxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for (var y = gap * 0.5; y < h; y += gap) {
-      for (var x = gap * 0.5; x < w; x += gap) {
-        if (Math.random() > 0.58) continue;
-        var roll = Math.random();
-        var acc = 0;
-        var col = palette[0];
-        for (var i = 0; i < palette.length; i++) {
-          acc += palette[i].w;
-          if (roll <= acc) { col = palette[i]; break; }
-        }
-        var size = col.c === "#2A2326" ? 6 : 8 + Math.floor(Math.random() * 7);
-        bits.push({
-          hx: x,
-          hy: y,
-          x: x,
-          y: y,
-          vx: 0,
-          vy: 0,
-          s: size,
-          color: col.c,
-          a: col.a,
-          phase: Math.random() * Math.PI * 2,
-          amp: finePointer ? 3 + Math.random() * 4 : 7 + Math.random() * 8
-        });
-      }
+    var count = w < 700 ? 22 : 36;
+    for (var i = 0; i < count; i++) {
+      var bit = {};
+      placePixel(bit, w, h);
+      bits.push(bit);
     }
+    solids = Array.prototype.slice.call(document.querySelectorAll(".solid"));
   }
 
-  var rot = 0;
-  var rotV = 0;
-  var squash = 1;
-  var squashV = 0;
-  if (!reduce && hanger.tagName === "BUTTON") {
-    hanger.addEventListener("click", function () {
-      squash = 0.72;
-      squashV = 0;
-      rotV += (Math.random() < 0.5 ? -1 : 1) * 0.55;
+  function hitsSolid(x, y, s) {
+    for (var i = 0; i < solids.length; i++) {
+      var r = solids[i].getBoundingClientRect();
+      if (x + s > r.left && x < r.right && y + s > r.top && y < r.bottom) return true;
+    }
+    return false;
+  }
+
+  function stepPixels(dt) {
+    if (!pxCtx) return;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    pxCtx.clearRect(0, 0, w, h);
+    var boost = Math.min(0.35, Math.abs(scrollVel) * 0.012);
+    for (var i = 0; i < bits.length; i++) {
+      var p = bits[i];
+      p.life += dt * p.speed + boost;
+      if (sawMouse) {
+        var dx = p.x - mouse.x;
+        var dy = p.y - mouse.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist < 120 && dist > 0.5) {
+          var force = (1 - dist / 120) * 90;
+          p.vx += (dx / dist) * force * dt;
+          p.vy += (dy / dist) * force * dt;
+          p.life += dt * 0.8;
+        }
+      }
+      p.vx *= 0.9;
+      p.vy *= 0.9;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.life > 1 || p.x < -40 || p.y < -40 || p.x > w + 40 || p.y > h + 40) {
+        placePixel(p, w, h);
+        p.life = 0;
+      }
+      var alpha = p.life < 0.18 ? p.life / 0.18 : p.life > 0.72 ? (1 - p.life) / 0.28 : 1;
+      if (alpha < 0.04) continue;
+      if (hitsSolid(p.x, p.y, p.s)) continue;
+      pxCtx.globalAlpha = alpha;
+      pxCtx.fillStyle = (i % 5 === 0) ? "#77CCFF" : "#00AAFF";
+      pxCtx.fillRect(p.x, p.y, p.s, p.s);
+    }
+    pxCtx.globalAlpha = 1;
+  }
+
+  function stepGlobe() {
+    if (reduce) return;
+    var total = pin.offsetHeight - window.innerHeight;
+    var scrolled = Math.min(Math.max(-pin.getBoundingClientRect().top, 0), Math.max(total, 0));
+    var progress = total > 0 ? scrolled / total : 1;
+    railBar.style.width = (progress * 100).toFixed(1) + "%";
+    var hint = pin.querySelector(".pin-hint");
+    if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 3));
+    var n = skillCards.length || 1;
+    var narrow = window.innerWidth < 800;
+    var radius = Math.min(520, Math.max(340, window.innerWidth * 0.46));
+    var rot = progress * Math.PI * 2;
+    var best = -2;
+    var bestI = 0;
+    var angles = [];
+    for (var i = 0; i < n; i++) {
+      var a = Math.atan2(Math.sin((i / n) * Math.PI * 2 + rot), Math.cos((i / n) * Math.PI * 2 + rot));
+      angles.push(a);
+      var facing = Math.cos(a);
+      if (facing > best) {
+        best = facing;
+        bestI = i;
+      }
+    }
+    skillCards.forEach(function (card, i) {
+      var ang = angles[i];
+      var facing = Math.cos(ang);
+      var isFront = i === bestI;
+      var neighbor = !isFront && Math.abs(ang) < (Math.PI / n) * 2.3;
+      var x = narrow || !neighbor && !isFront ? 0 : Math.sin(ang) * radius;
+      var opacity = isFront ? 1 : (narrow || !neighbor ? 0 : 0.42);
+      var tilt = narrow || !neighbor ? 0 : -ang * 0.28;
+      var scale = isFront ? 1 : 0.82;
+      card.classList.toggle("is-back", !isFront);
+      card.style.transform = "translate(-50%, -50%) translate3d(" + x.toFixed(1) + "px,0," + ((facing - 1) * 40).toFixed(1) + "px) rotateY(" + tilt.toFixed(3) + "rad) scale(" + scale.toFixed(3) + ")";
+      card.style.opacity = String(opacity);
+      card.style.zIndex = isFront ? "4" : "1";
+      card.style.pointerEvents = isFront ? "auto" : "none";
+      if (isFront) card.removeAttribute("aria-hidden");
+      else card.setAttribute("aria-hidden", "true");
     });
   }
 
-  var lastScroll = window.scrollY || 0;
-  var scrollVel = 0;
-  var loopOn = false;
+  function stepTilt() {
+    tilts.forEach(function (node) {
+      var st = node._tilt;
+      var tx = 0;
+      var ty = 0;
+      if (sawMouse && node === hoverCard) {
+        var r = node.getBoundingClientRect();
+        if (r.width && r.height) {
+          var px = (mouse.x - r.left) / r.width - 0.5;
+          var py = (mouse.y - r.top) / r.height - 0.5;
+          ty = Math.max(-6, Math.min(6, px * 10));
+          tx = Math.max(-6, Math.min(6, -py * 8));
+        }
+      }
+      st.x += (tx - st.x) * 0.12;
+      st.y += (ty - st.y) * 0.12;
+      if (Math.abs(st.x) < 0.05 && Math.abs(st.y) < 0.05) node.style.transform = "";
+      else node.style.transform = "perspective(800px) rotateX(" + st.x.toFixed(2) + "deg) rotateY(" + st.y.toFixed(2) + "deg)";
+    });
+  }
+
+  function stepMascot(dt, now) {
+    if (reduce || hanger.tagName !== "BUTTON") return;
+    var idle = Math.sin(now / 1000 * 0.55) * 0.04;
+    var acc = -9 * (angle - idle) - 7.5 * angVel;
+    angVel += acc * dt;
+    angle += angVel * dt;
+    if (angle > 0.45) angle = 0.45;
+    if (angle < -0.45) angle = -0.45;
+    hanger.style.transform = "rotate(" + angle.toFixed(4) + "rad)";
+  }
+
+  function stepCursor() {
+    if (!sawMouse || reduce) return;
+    cursor.style.transform = "translate3d(" + mouse.x.toFixed(1) + "px," + mouse.y.toFixed(1) + "px,0)";
+  }
 
   function markNav() {
     var current = "top";
-    var sections = document.querySelectorAll("main section[id]");
-    sections.forEach(function (sec) {
+    document.querySelectorAll("main section[id]").forEach(function (sec) {
       if (sec.getBoundingClientRect().top < 140) current = sec.id;
     });
     nav.querySelectorAll("a").forEach(function (link) {
@@ -708,182 +779,18 @@
     });
   }
 
-  function stepPin() {
-    if (reduce) return;
-    var narrow = window.innerWidth < 860;
-    var total = pin.offsetHeight - window.innerHeight;
-    var scrolled = Math.min(Math.max(-pin.getBoundingClientRect().top, 0), Math.max(total, 0));
-    var progress = total > 0 ? scrolled / total : 1;
-    var progressLead = narrow ? Math.max(0, (progress - 0.04) / 0.96) : progress;
-    railBar.style.width = (progress * 100).toFixed(1) + "%";
-    var hint = pin.querySelector(".pin-hint");
-    if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 2.4));
-    if (narrow) {
-      skillCards.forEach(function (card) {
-        card.style.opacity = "";
-        card.style.transform = "";
-        card.style.zIndex = "";
-      });
-      var clip = skillStage.parentElement;
-      var maxShift = Math.max(0, skillStage.scrollWidth - (clip ? clip.clientWidth : 0));
-      skillStage.style.transform = "translate3d(" + (-progressLead * maxShift).toFixed(1) + "px,0,0)";
-      return;
-    }
-    skillStage.style.transform = "";
-    var n = skillCards.length || 1;
-    skillCards.forEach(function (card, i) {
-      var start = (i / n) * 0.7;
-      var local = Math.min(1, Math.max(0, (progress - start) / 0.2));
-      var eased = 1 - Math.pow(1 - local, 3);
-      var dx = (skillStage.clientWidth / 2) - (card.offsetLeft + card.offsetWidth / 2);
-      var dy = (skillStage.clientHeight / 2) - (card.offsetTop + card.offsetHeight / 2);
-      var left = 1 - eased;
-      card.style.opacity = String(i === 0 ? 0.35 + 0.65 * eased : 0.2 + 0.8 * eased);
-      card.style.zIndex = eased > 0.98 ? "" : String(30 - i);
-      card.style.transform = "translate3d(" + (dx * left).toFixed(1) + "px," + (dy * left).toFixed(1) + "px,0) scale(" + (0.9 + 0.1 * eased).toFixed(3) + ")";
-    });
-  }
-
-  function stepFloats() {
-    floats.forEach(function (node) {
-      if (reduce) {
-        node.style.transform = "";
-        return;
-      }
-      var depth = Number(node.getAttribute("data-depth")) || 0;
-      var px = sawMouse ? Number(node.getAttribute("data-px")) || 0 : 0;
-      var rect = node.getBoundingClientRect();
-      var center = rect.top + rect.height / 2 - window.innerHeight / 2;
-      var sy = -center * depth;
-      var mx = ((mouse.x / Math.max(window.innerWidth, 1)) - 0.5) * px;
-      var my = ((mouse.y / Math.max(window.innerHeight, 1)) - 0.5) * px;
-      node.style.transform = "translate3d(" + mx.toFixed(2) + "px," + (sy + my).toFixed(2) + "px,0)";
-    });
-  }
-
-  function stepLens() {
-    if (reduce || !sawMouse) return;
-    var active = null;
-    var best = 260;
-    surfaces.forEach(function (node) {
-      var box = node.parentElement && node.parentElement.classList.contains("slot")
-        ? node.parentElement.getBoundingClientRect()
-        : node.getBoundingClientRect();
-      var cx = box.left + box.width / 2;
-      var cy = box.top + box.height / 2;
-      var dist = Math.hypot(mouse.tx - cx, mouse.ty - cy);
-      node._box = box;
-      if (dist < best) {
-        best = dist;
-        active = node;
-      }
-    });
-    surfaces.forEach(function (node) {
-      var st = node._lens;
-      var box = node._box;
-      var tx = 0;
-      var ty = 0;
-      var ts = 1;
-      var ox = 50;
-      var oy = 50;
-      if (node === active && best < 260 && box && box.width) {
-        ts = 1.055;
-        ox = Math.max(18, Math.min(82, ((mouse.tx - box.left) / box.width) * 100));
-        oy = Math.max(18, Math.min(82, ((mouse.ty - box.top) / box.height) * 100));
-      } else if (active && best < 260 && box) {
-        var ab = active._box;
-        var dx = (box.left + box.width / 2) - (ab.left + ab.width / 2);
-        var dy = (box.top + box.height / 2) - (ab.top + ab.height / 2);
-        var dist = Math.hypot(dx, dy) || 1;
-        var influence = Math.max(0, 1 - dist / 560);
-        tx = (dx / dist) * influence * 22;
-        ty = (dy / dist) * influence * 22;
-        ts = 1 - influence * 0.025;
-      }
-      st.x += (tx - st.x) * 0.16;
-      st.y += (ty - st.y) * 0.16;
-      st.s += (ts - st.s) * 0.16;
-      st.ox += (ox - st.ox) * 0.16;
-      st.oy += (oy - st.oy) * 0.16;
-      if (Math.abs(st.x) < 0.08 && Math.abs(st.y) < 0.08 && Math.abs(st.s - 1) < 0.002) {
-        node.style.transform = "";
-        node.style.transformOrigin = "";
-        return;
-      }
-      node.style.transformOrigin = st.ox.toFixed(1) + "% " + st.oy.toFixed(1) + "%";
-      node.style.transform = "translate3d(" + st.x.toFixed(2) + "px," + st.y.toFixed(2) + "px,0) scale(" + st.s.toFixed(3) + ")";
-    });
-  }
-
-  function stepPixels(now) {
-    if (!pxCtx) return;
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    var ambient = sawMouse ? 1 : 1.8;
-    pxCtx.clearRect(0, 0, w, h);
-    var nudge = Math.max(-18, Math.min(18, scrollVel));
-    for (var i = 0; i < bits.length; i++) {
-      var p = bits[i];
-      if (sawMouse) {
-        var dx = p.x - mouse.tx;
-        var dy = p.y - mouse.ty;
-        var dist = Math.hypot(dx, dy);
-        if (dist < 140 && dist > 0.4) {
-          var force = (1 - dist / 140) * 2.6;
-          p.vx += (dx / dist) * force;
-          p.vy += (dy / dist) * force;
-        }
-      }
-      p.vy -= nudge * 0.22;
-      var swayX = Math.sin(now / 1000 * 0.65 + p.phase) * p.amp * ambient;
-      var swayY = Math.cos(now / 1000 * 0.5 + p.phase) * p.amp * ambient;
-      p.vx += (p.hx + swayX - p.x) * 0.05;
-      p.vy += (p.hy + swayY - p.y) * 0.05;
-      p.vx *= 0.84;
-      p.vy *= 0.84;
-      p.x += p.vx;
-      p.y += p.vy;
-      pxCtx.globalAlpha = p.a;
-      pxCtx.fillStyle = p.color;
-      pxCtx.fillRect(p.x, p.y, p.s, p.s);
-    }
-    pxCtx.globalAlpha = 1;
-  }
-
-  function stepMascot(now) {
-    if (reduce) return;
-    squashV += (1 - squash) * 0.28;
-    squashV *= 0.7;
-    squash += squashV;
-    if (squash < 0.68) squash = 0.68;
-    rotV += -rot * 0.14;
-    rotV *= 0.88;
-    rot += rotV;
-    var idle = Math.sin(now / 1000 * 1.15) * 0.05;
-    hanger.style.transform = "rotate(" + (rot + idle).toFixed(4) + "rad)";
-    var sx = 1 + (1 - squash) * 0.28;
-    plush.style.transform = "scale(" + sx.toFixed(3) + "," + squash.toFixed(3) + ")";
-    floor.style.transform = "scaleX(" + (1 + (1 - squash) * 0.65).toFixed(3) + ")";
-  }
-
-  function stepCursor() {
-    if (!sawMouse || reduce) return;
-    mouse.x += (mouse.tx - mouse.x) * 0.22;
-    mouse.y += (mouse.ty - mouse.y) * 0.22;
-    cursor.style.transform = "translate3d(" + mouse.x.toFixed(1) + "px," + mouse.y.toFixed(1) + "px,0)";
-  }
-
   function frame(now) {
     if (!loopOn) return;
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
     var y = window.scrollY || 0;
     scrollVel = y - lastScroll;
     lastScroll = y;
     stepCursor();
-    stepPixels(now);
-    stepMascot(now);
-    stepFloats();
-    stepLens();
-    stepPin();
+    stepPixels(dt);
+    stepMascot(dt, now);
+    stepTilt();
+    stepGlobe();
     markNav();
     requestAnimationFrame(frame);
   }
@@ -891,16 +798,13 @@
   function startLoop() {
     if (reduce || loopOn) return;
     loopOn = true;
+    last = performance.now();
     requestAnimationFrame(frame);
-  }
-
-  function stopLoop() {
-    loopOn = false;
   }
 
   rebuildPixels();
   if (!reduce) {
-    stepPin();
+    stepGlobe();
     startLoop();
   } else {
     markNav();
@@ -910,22 +814,41 @@
     if (event.pointerType && event.pointerType !== "mouse") return;
     sawMouse = true;
     if (!reduce) document.documentElement.classList.add("has-cursor");
-    mouse.tx = event.clientX;
-    mouse.ty = event.clientY;
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+    var card = event.target.closest && event.target.closest(".tilt");
+    hoverCard = card || null;
     if (!reduce && !loopOn) startLoop();
   });
 
   document.addEventListener("mouseover", function (event) {
-    if (!finePointer || reduce) return;
+    if (!sawMouse) return;
     var target = event.target.closest && event.target.closest("[data-cursor]");
     if (!target) {
       cursor.classList.remove("is-hot");
-      cursorLabel.textContent = "";
+      cursorBox.textContent = "";
+      return;
+    }
+    var label = target.getAttribute("data-cursor") || "";
+    if (!label) {
+      cursor.classList.remove("is-hot");
+      cursorBox.textContent = "";
       return;
     }
     cursor.classList.add("is-hot");
-    cursorLabel.textContent = target.getAttribute("data-cursor") || "";
+    cursorBox.textContent = label;
   });
+
+  if (!reduce && hanger.tagName === "BUTTON") {
+    hanger.addEventListener("pointerenter", function (event) {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      angVel += angle > 0 ? -0.35 : 0.35;
+    });
+    hanger.addEventListener("click", function () {
+      angVel += poked ? -0.7 : 0.7;
+      poked = !poked;
+    });
+  }
 
   var resizeTimer = 0;
   window.addEventListener("resize", function () {
@@ -934,7 +857,7 @@
   });
 
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopLoop();
+    if (document.hidden) loopOn = false;
     else if (!reduce) startLoop();
   });
 
@@ -954,8 +877,7 @@
       jobTitle: t(SITE.positioning),
       description: t(meta.description),
       knowsLanguage: arr(SITE.languages && SITE.languages.items),
-      sameAs: [xUrl(), safeUrl(contact.telegramUrl)].filter(Boolean),
-      homeLocation: { "@type": "Place", name: "Poland" }
+      sameAs: [xUrl(), safeUrl(contact.telegramUrl)].filter(Boolean)
     };
     var imageSrc = safeSrc(avatar.src);
     if (imageSrc && base) data.image = /^https:\/\//i.test(imageSrc) ? imageSrc : base + "/" + imageSrc;

@@ -5,52 +5,43 @@
 // Хендл X: smodyyy. Посилання збирається саме: https://x.com/smodyyy
 // Адреса сайту (GitHub) інша: https://smodyy.github.io — це поле siteUrl.
 // Бренд на сторінці лише smody. Не додавайте друге ім'я в дужках.
+// Не пишіть, що пости лише текст або що відео не робите.
 
 const SITE = {
-  // Адреса сайту для посилань і прев'ю. Без слеша в кінці.
   siteUrl: "https://smodyy.github.io",
 
-  // Коротке ім'я бренду в шапці і великий напис на першому екрані.
   brand: "smody",
   displayName: "smody",
 
-  // Повне ім'я, як у резюме.
   fullName: "Oleh Maksymov",
 
   // Рядок під ім'ям. Знак | ділить його на дві частини.
-  positioning: "X & community growth | web3 creator",
+  positioning: "X & community growth | web3, with a spreadsheet",
 
-  // Плашка «відкритий до роботи».
   openToWork: "Open to work",
 
-  // Три короткі мітки під ім'ям. Порожній рядок ховає мітку.
   location: "Poland (CET)",
   availability: "Remote",
   hours: "Flexible hours",
 
-  // Хендл X без символу @. Сайт сам зробить посилання https://x.com/хендл
   xHandle: "smodyyy",
 
-  // Заголовок вкладки і опис для Google. Той самий title має лишатися в index.html.
   meta: {
     title: "smody - X & community growth | web3 creator",
-    description: "Oleh Maksymov (smody). X and community growth for web3: ghostwriting, Discord, ambassador programs, and campaign posts. Remote from Poland (CET). Open to work."
+    description: "Oleh Maksymov (smody). X growth, ghostwriting, Discord, ambassador programs, campaign posts, and AI video. Remote from Poland (CET). Open to work."
   },
 
-  // Маскот. Щоб замінити картинку, завантажте новий файл з ім'ям mascot.png.
   avatar: {
     src: "mascot.png",
-    alt: "smody mascot, seen from the back in a pink shirt",
-    width: 278,
-    height: 394
+    alt: "Plush smody mascot, seen from the back in a pink shirt",
+    width: 811,
+    height: 1093
   },
 
-  // Кнопки та контакти.
   contact: {
     xLabel: "X",
     telegramUrl: "https://t.me/smoooody",
     telegramLabel: "Telegram",
-    // Юзернейм Discord. Кнопка копіює його, окремого посилання немає.
     discord: "smodyyy",
     discordLabel: "Discord",
     discordCopied: "Copied",
@@ -61,7 +52,6 @@ const SITE = {
     cvMeta: "PDF"
   },
 
-  // Пункти меню. href має збігатися з розділом.
   nav: [
     { label: "About", href: "#about" },
     { label: "Work", href: "#work" },
@@ -73,43 +63,40 @@ const SITE = {
 
   about: {
     eyebrow: "About",
-    title: "The account, and the community work behind it.",
+    title: "The account, and the person who actually runs it.",
     paragraphs: [
-      "I'm Oleh Maksymov. On X I go by smody. I'm based in Poland (CET) and I work remote, with flexible hours.",
-      "I run my own account end to end: the voice, a weekly content plan, analytics, and lists aimed at the right countries and niches. NFT and Solana are the focus, along with community and growth on X.",
-      "From March to November 2026 I was Community Manager at Duel Duck. I handled Discord chat and ticket support, and I ran the ambassador program solo."
+      "I'm Oleh Maksymov. On X that's smody. Poland, CET. Remote. I answer when the timeline is awake, which is the polite version of flexible hours.",
+      "The account is mine end to end: the voice, the weekly plan, the sheet, the lists. NFT and Solana are the room I actually sit in.",
+      "March to November 2026 I was community manager at Duel Duck. Discord, tickets, and the ambassador program. Just me. No 12-person community slide."
     ]
   },
 
-  // Картки «What I do». Нова послуга: скопіюйте один блок { title, text } і вставте ще раз.
   services: {
     eyebrow: "What I do",
-    title: "Text, community, and the account itself.",
+    title: "The work, without the agency fog.",
     items: [
       {
         title: "X growth & ghostwriting",
-        text: "I run an account end to end: voice, a weekly plan, lists, and analytics. I write the same way for founders and teams who need a live presence on X."
+        text: "I run an account like it's a product. Voice, a week of posts, lists, then the numbers. Same job for founders who are tired of tweeting into a void."
       },
       {
-        title: "Community management / Discord",
-        text: "Discord chat, ticket support, and the day-to-day of a community that actually talks. That is the work I did at Duel Duck."
+        title: "Community / Discord",
+        text: "Chat, tickets, and the people who stay after the announcement. That was the Duel Duck day job."
       },
       {
         title: "Ambassador programs",
-        text: "I design the tasks, review the work, post updates, and stay the point of contact. At Duel Duck I ran the program solo."
+        text: "Tasks, a review, an update the server can see, and one person they can ping. I was that person. Solo."
       },
       {
-        title: "Creator campaign posts",
-        text: "Work with creator agencies on campaign posts, e.g. MMIX Activation. Text only, not video."
+        title: "Campaign posts & AI video",
+        text: "Campaign posts with creator agencies. MMIX Activation was one. If the post needs a video, I make it with AI tools."
       }
     ]
   },
 
-  // Досвід. Нове місце: скопіюйте блок від { до }, і вставте його в items.
-  // useHandle: true підставить поточний хендл з xHandle. Для компанії лишіть false і заповніть org.
   experience: {
     eyebrow: "Experience",
-    title: "Where this has already been done.",
+    title: "Where this already happened.",
     items: [
       {
         role: "Community Manager",
@@ -118,11 +105,11 @@ const SITE = {
         dates: "Mar 2026 - Nov 2026",
         context: "Web3 project",
         points: [
-          "Discord chat and ticket support, plus day-to-day engagement.",
-          "Ran the ambassador program solo, as the point of contact for ambassadors.",
-          "Designed ambassador tasks, reviewed the work, and posted updates for the community.",
-          "Accountable for program results and spend, and reported back to the team.",
-          "The bridge between the team, the ambassadors, and the community."
+          "Discord chat, tickets, and the day-to-day of people who actually talk.",
+          "Ran the ambassador program solo. I was the point of contact.",
+          "Designed the tasks, reviewed the work, posted the updates.",
+          "Owned the results and the spend, and reported back to the team.",
+          "The bridge between the team, the ambassadors, and the server."
         ]
       },
       {
@@ -133,65 +120,67 @@ const SITE = {
         context: "NFT and Solana",
         points: [
           "Run the account end to end.",
-          "Plan weekly content and a posting schedule.",
-          "Track analytics and adjust what I post next.",
-          "Network with founders and project teams."
+          "Plan the week, then change it when the replies disagree.",
+          "Track it in a sheet. Guessing is not a strategy.",
+          "Talk to founders and project teams like a person, not a pitch deck."
         ]
       }
     ]
   },
 
-  // Навички. Нова картка: скопіюйте { title, text } і вставте в items.
-  // Цей розділ замість стрічки постів. Цифри сюди не пишіть.
+  // Навички. Нова картка: скопіюйте { title, text }.
+  // Коротко. Без вигаданих цифр. Figma і Canva можна лишати одним рядком.
   skills: {
     eyebrow: "Skills",
-    title: "The work behind the account.",
+    title: "What I use when the post has to land.",
     hint: "Keep scrolling",
     items: [
       {
         title: "Tables and tracking",
-        text: "I keep the account in a spreadsheet. Posts, replies, and which accounts are actually moving. If it is not in the table, I am guessing."
+        text: "The sheet is the job. Posts, replies, which accounts moved. If it isn't in the table, I'm guessing, and I don't like guessing."
       },
       {
-        title: "Finding the right people",
-        text: "I track who is already in the room, then go find the ones who should be. Lists, niches, and countries. Not a random follow spree."
+        title: "The right people",
+        text: "I don't spray follows. Lists, niches, countries. The people who should be in the room."
       },
       {
-        title: "Content for that audience",
-        text: "The post is written for a specific reader. NFT and Solana people, founders, the community. Not for everyone on the timeline."
+        title: "Content for that room",
+        text: "Written for one reader. NFT, Solana, founders. Not for 'the timeline' as a personality type."
       },
       {
         title: "Figma and Canva",
-        text: "When a post needs a visual, I make it in Figma or Canva. On brief, and done the same day."
+        text: "Figma. Canva."
       },
       {
         title: "AI agents",
-        text: "I use agents for the slow parts: sorting, research, a first draft. What gets posted is still my call."
+        text: "Agents do the slow pass: sort, research, a first draft. What ships is still my call."
+      },
+      {
+        title: "AI video",
+        text: "I make videos with AI tools. Short, on brief, not a film-school thesis."
       },
       {
         title: "Community marketing",
-        text: "Discord, ambassadors, and the day-to-day that keeps people talking. I have run that solo."
+        text: "Discord, ambassadors, the daily noise that keeps a server alive. I've run that solo."
       },
       {
         title: "X growth",
-        text: "The account itself. Voice, a weekly plan, and the numbers that tell me what to post next."
+        text: "The account itself. A voice, a week of posts, then the numbers tell me what was a waste."
       }
     ]
   },
 
-  // Цифри. value пишіть так, як має виглядіти на сайті: "5,146" або "~860".
-  // Знак ~ на початку лишається, число плавно дораховується.
   proof: {
     eyebrow: "Proof",
-    title: "Numbers from the account.",
+    title: "The numbers, since you asked.",
     asOf: "14 Dec 2026",
     note: "Followers are the live count on 14 Dec 2026. Views, likes, and replies are the median per original post, across 71 originals from 14 Nov 2026 to 14 Dec 2026.",
     revealLabel: "see numbers",
     meme: {
       src: "mascot.png",
-      alt: "smody mascot, seen from the back in a pink shirt",
-      width: 278,
-      height: 394,
+      alt: "Plush smody mascot, seen from the back in a pink shirt",
+      width: 811,
+      height: 1093,
       caption: "fine. the receipts."
     },
     stats: [
@@ -202,33 +191,31 @@ const SITE = {
     ]
   },
 
-  // Як я працюю. Новий крок: скопіюйте { title, text }.
   process: {
     eyebrow: "How I work",
-    title: "A simple loop, then the people in the room.",
+    title: "A loop, then the people in the server.",
     items: [
       {
-        title: "Weekly plan, then the numbers",
-        text: "I plan the week's posts, read views and replies, and change what comes next."
+        title: "The week, then the replies",
+        text: "Plan the week. Read what came back. Change next week. Revolutionary, I know."
       },
       {
-        title: "The right audience",
-        text: "I build lists and look for accounts, niches, and communities by country, so growth is aimed somewhere specific."
+        title: "An audience with an address",
+        text: "Lists by country, niche, and who should actually see it. Growth with an address, not a vibe."
       },
       {
-        title: "Inside the Discord",
-        text: "Chat and tickets first. The community is the people in the server."
+        title: "Discord first",
+        text: "Chat and tickets before the strategy doc. The community is the people in the server."
       },
       {
-        title: "A program with one owner",
-        text: "Ambassador tasks, a review, an update the community can see, and a report back to the team."
+        title: "One owner",
+        text: "Ambassador tasks, a review, an update the server can see, and a report back to the team."
       }
     ],
-    toolsNote: "Visuals, when a post needs one, are made in Canva or Figma. Campaign posts are text only, not video.",
+    toolsNote: "Stills in Figma or Canva. If a post needs a video, I make it with AI tools.",
     pricing: "Scope and pricing are agreed per project."
   },
 
-  // Мови. Без рівнів. Нова мова: додайте рядок у лапках.
   languages: {
     eyebrow: "Languages",
     title: "Languages",
@@ -238,7 +225,7 @@ const SITE = {
   contactBlock: {
     eyebrow: "Contact",
     title: "Open to work.",
-    text: "Based in Poland (CET). Remote, flexible hours. X growth and ghostwriting, Discord and community, ambassador programs, and creator campaign posts.",
+    text: "Poland, CET. Remote, flexible hours. X growth, ghostwriting, Discord, ambassador programs, campaign posts, and AI video when the post needs to move.",
     pricing: "Scope and pricing are agreed per project."
   },
 
@@ -246,7 +233,6 @@ const SITE = {
     line: "Oleh Maksymov"
   },
 
-  // Службові підписи кнопок. Їх теж можна змінити.
   ui: {
     skip: "Skip to content",
     menu: "Menu",
