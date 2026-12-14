@@ -30,12 +30,8 @@ const SITE = {
     id: "about",
     kicker: "my name is",
     title: "Oleh",
-    facts: [
-      "Oleh Maksymov",
-      "Poland, CET",
-      "Remote",
-      "The account, the Discord, and the week in between."
-    ]
+    line: "Ukrainian, living in Poland. CET. Remote.",
+    more: "The account, the Discord, and the week in between."
   },
 
   duel: {
@@ -58,7 +54,8 @@ const SITE = {
     title: "How an account gets taken over.",
     steps: [
       { title: "Read who is already there", text: "Followers, following, and who actually replies. The list is the brief." },
-      { title: "Map the room", text: "Which regions the audience is in, and which regions we are trying to reach." },
+      { title: "Map the room", text: "Who the audience is, where they are, and which audience we want to reach." },
+      { title: "Read the old posts", text: "What already went out, and which format should go out next." },
       { title: "Set the clock from the map", text: "Posting hours follow that audience. Not a habit, and not a guess." },
       { title: "Find the niche", text: "The accounts worth standing next to. Then reply to the right people, not to everyone." },
       { title: "Track the week", text: "Before and after. What moved, what did not, which format won." },
@@ -74,7 +71,7 @@ const SITE = {
       { name: "X growth", caption: "Voice, a weekly plan, then the sheet." },
       { name: "Community management", caption: "The room after the announcement." },
       { name: "Discord", caption: "Server setup and configuration. Then getting it in front of the right people, including Discord Server Discovery, so they find it in search.", wide: true },
-      { name: "Ambassador programs", caption: "Tasks, review, one point of contact." },
+      { name: "Ambassador programs", caption: "Tasks, review, one point of contact. Working with creators, and finding the right ones.", wide: true },
       { name: "Google Sheets", caption: "Yep, I like boring things. Boring things always win, iykyk", wide: true },
       { name: "Figma", caption: "When a post needs to look considered." },
       { name: "Canva", caption: "Same day. Still on brief." },

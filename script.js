@@ -50,9 +50,26 @@
     chart: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="34" width="12" height="22" fill="#ff8ec4" stroke="#0B1220" stroke-width="3"/><rect x="26" y="20" width="12" height="36" fill="#00AAFF" stroke="#0B1220" stroke-width="3"/><rect x="44" y="10" width="12" height="46" fill="#ffe566" stroke="#0B1220" stroke-width="3"/></svg>',
     bubble: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H28l-12 12v-12H8a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#fff" stroke="#0B1220" stroke-width="3"/><circle cx="20" cy="27" r="3" fill="#00AAFF"/><circle cx="32" cy="27" r="3" fill="#ff7a45"/><circle cx="44" cy="27" r="3" fill="#ff8ec4"/></svg>',
     x: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 10h12l6 10 6-10h12L36 32l16 22H40l-8-12-8 12H12l16-22z" fill="#0B1220"/></svg>',
-    can: '<svg viewBox="0 0 64 80" aria-hidden="true"><rect x="20" y="4" width="24" height="10" rx="4" fill="#0B1220"/><rect x="16" y="12" width="32" height="58" rx="10" fill="#ff4f93" stroke="#0B1220" stroke-width="3"/><rect x="22" y="26" width="20" height="22" rx="2" fill="#fff"/></svg>'
+    can: '<svg viewBox="0 0 64 80" aria-hidden="true"><rect x="20" y="4" width="24" height="10" rx="4" fill="#0B1220"/><rect x="16" y="12" width="32" height="58" rx="10" fill="#ff4f93" stroke="#0B1220" stroke-width="3"/><rect x="22" y="26" width="20" height="22" rx="2" fill="#fff"/></svg>',
+    star: '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffe566" stroke="#0B1220" stroke-width="3" d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>',
+    heart: '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff8ec4" stroke="#0B1220" stroke-width="3" d="M32 54C12 40 6 26 14 16c6-7 14-4 18 2 4-6 12-9 18-2 8 10 2 24-18 38z"/></svg>',
+    note: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="28" height="36" rx="3" fill="#fff" stroke="#0B1220" stroke-width="3"/><path d="M22 20h16M22 28h12" stroke="#00AAFF" stroke-width="3"/></svg>',
+    spark: '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#c6f25a" stroke="#0B1220" stroke-width="3" d="M32 4l4 20 20 4-20 4-4 20-4-20-20-4 20-4z"/></svg>'
   };
-  var XMARK = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="74" y="-16" width="52" height="232" rx="14" fill="#ffffff" transform="rotate(32 100 100)"/><rect x="74" y="-16" width="52" height="232" rx="14" fill="#ffffff" transform="rotate(-32 100 100)"/><rect x="84" y="-12" width="32" height="224" rx="8" fill="#0B1220" transform="rotate(32 100 100)"/><rect x="84" y="-12" width="32" height="224" rx="8" fill="#0B1220" transform="rotate(-32 100 100)"/></svg>';
+  var DECAL = {
+    shades: '<svg class="decal" viewBox="0 0 57 57" aria-hidden="true"><rect x="16" y="18" width="11" height="7" rx="2" fill="#141414"/><rect x="29" y="18" width="11" height="7" rx="2" fill="#141414"/><path d="M27 21h2" stroke="#141414" stroke-width="1.6"/></svg>',
+    flower: '<svg class="decal" viewBox="0 0 57 57" aria-hidden="true"><circle cx="36" cy="9" r="3.2" fill="#ff8ec4"/><circle cx="32" cy="12" r="3.2" fill="#ffe566"/><circle cx="40" cy="12" r="3.2" fill="#fff"/><circle cx="36" cy="14" r="2.4" fill="#ff7a45"/><circle cx="36" cy="12" r="1.3" fill="#0B1220"/></svg>'
+  };
+  function duckNode(kind) {
+    var wrap = el("span", { class: "duck-bit duck-" + kind });
+    wrap.appendChild(el("img", { src: "duck.svg", alt: "" }));
+    if (DECAL[kind]) wrap.insertAdjacentHTML("beforeend", DECAL[kind]);
+    return wrap;
+  }
+  function duckKind(index) {
+    return ["plain", "shades", "flower"][index % 3];
+  }
+  var XMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 
   var filters = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   filters.setAttribute("class", "filters");
@@ -86,20 +103,20 @@
     heroWords.appendChild(span);
   });
   var heroArt = el("div", { class: "hero-art" },
-    el("div", { class: "parallax", "data-depth": "12" },
-      el("div", { class: "stage" },
-        el("div", { class: "bob" },
-          el("img", { src: "mascot.png", alt: hero.alt || "", width: "698", height: "932" })
-        ),
-        el("div", { class: "plinth", "aria-hidden": "true" })
-      )
+    el("div", { class: "parallax", "data-depth": "10" },
+      el("img", {
+        class: "hero-mascot",
+        src: "mascot.png",
+        alt: hero.alt || "",
+        width: "698",
+        height: "932"
+      })
     )
   );
-  ["pencil", "mic", "folder", "chart", "bubble", "x", "can"].forEach(function (name, index) {
+  ["pencil", "mic", "folder", "chart", "bubble", "x", "can", "star", "heart", "note", "spark", "pencil", "star", "bubble"].forEach(function (name) {
     heroArt.appendChild(el("div", {
-      class: "toy toy-" + name,
-      "data-depth": String(6 + index * 2),
-      html: '<div class="toy-bob">' + ICONS[name] + "</div>"
+      class: "toy",
+      html: ICONS[name]
     }));
   });
   var heroSection = el("section", { class: "hero", id: "top", "aria-label": SITE.brand || "smody" },
@@ -113,17 +130,15 @@
     heroArt
   );
 
-  var facts = el("ul", { class: "facts" });
-  arr(about.facts).forEach(function (fact) {
-    facts.appendChild(el("li", { class: "reveal", text: fact }));
+  var name = el("h2", { class: "display fit-name", "aria-label": about.title || "Oleh" });
+  t(about.title || "Oleh").split("").forEach(function (letter) {
+    name.appendChild(el("span", { text: letter }));
   });
   var aboutSection = el("section", { class: "about", id: about.id || "about" },
-    el("div", { class: "name-row" },
-      el("p", { class: "kicker", text: about.kicker || "" }),
-      el("img", { class: "chibi", src: "mascot-mini.png", alt: "", width: "427", height: "551" })
-    ),
-    el("h2", { class: "display", text: about.title || "" }),
-    facts
+    el("p", { class: "kicker", text: about.kicker || "" }),
+    name,
+    el("p", { class: "about-line", text: about.line || "" }),
+    el("p", { class: "about-more", text: about.more || "" })
   );
 
   var points = el("ul");
@@ -133,10 +148,14 @@
   var flock = el("div", { class: "flock", "aria-hidden": "true" });
   var pile = el("div", { class: "pile", "aria-hidden": "true" });
   var wanderCount = 8;
-  for (var d = 0; d < wanderCount; d++) {
-    flock.appendChild(el("img", { class: "wander", src: "duck.svg", alt: "" }));
-  }
+  for (var d = 0; d < wanderCount; d++) flock.appendChild(duckNode(duckKind(d)));
+  var lawn = el("div", {
+    class: "lawn",
+    "aria-hidden": "true",
+    html: '<svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#2f7a34" d="M0 64 C 90 28 150 96 250 58 C 340 24 420 92 540 52 C 660 18 740 96 880 50 C 1000 16 1120 90 1260 48 C 1340 28 1400 70 1440 42 L1440 140 L0 140 Z"/><path fill="#B0D356" d="M0 96 C 100 74 170 118 280 92 C 390 68 470 120 600 90 C 730 64 820 122 960 88 C 1100 58 1220 118 1440 84 L1440 140 L0 140 Z"/></svg>'
+  });
   var duelSection = el("section", { class: "duel", id: duel.id || "duel" },
+    lawn,
     flock,
     pile,
     el("div", { class: "duel-copy" },
@@ -161,8 +180,7 @@
       )
     ));
   });
-  var xCopy = el("div", { class: "x-copy liquid" },
-    el("div", { class: "smear", "aria-hidden": "true" }),
+  var xCopy = el("div", { class: "x-copy" },
     el("div", { class: "x-panel" },
       el("p", { class: "kicker", text: strategy.kicker || "" }),
       el("h2", { class: "display", text: strategy.title || "" }),
@@ -188,8 +206,7 @@
     sticker.style.setProperty("--tilt", tilts[index % tilts.length] + "deg");
     cloud.appendChild(sticker);
   });
-  var skillsSection = el("section", { class: "skills liquid", id: skills.id || "skills" },
-    el("div", { class: "smear", "aria-hidden": "true" }),
+  var skillsSection = el("section", { class: "skills", id: skills.id || "skills" },
     el("p", { class: "kicker", text: skills.kicker || "" }),
     el("h2", { class: "display", text: skills.title || "" }),
     cloud
@@ -358,7 +375,7 @@
   }
 
   var wanderers = [];
-  flock.querySelectorAll(".wander").forEach(function (node, index) {
+  flock.querySelectorAll(".duck-bit").forEach(function (node, index) {
     wanderers.push({
       el: node,
       x: 0,
@@ -382,7 +399,7 @@
   var DROP_MAX = 32;
   function dropDuck(clientX, clientY) {
     var rect = duelSection.getBoundingClientRect();
-    var img = el("img", { class: "drop", src: "duck.svg", alt: "" });
+    var img = duckNode(duckKind(drops.length + 1));
     var size = 34 + Math.round(Math.random() * 18);
     img.style.width = size + "px";
     pile.appendChild(img);
@@ -409,7 +426,7 @@
   function stepDrops(dt) {
     if (!drops.length) return;
     var w = duelSection.clientWidth;
-    var floor = duelSection.clientHeight - 72;
+    var floor = duelSection.clientHeight - 108;
     var i, j;
     for (i = 0; i < drops.length; i++) {
       var b = drops[i];
@@ -515,11 +532,26 @@
       liquidMap.setAttribute("href", url);
       liquidMap.setAttributeNS("http://www.w3.org/1999/xlink", "href", url);
     }
-    document.querySelectorAll(".liquid").forEach(function (node) {
-      node.classList.toggle("is-liquid", ripples.length > 0 && node === activeZone);
-    });
   }
-  var activeZone = null;
+  var neutralMap = "";
+  (function bakeNeutral() {
+    var s = 96;
+    var data = liquidImage.data;
+    for (var i = 0; i < s * s; i++) {
+      var o = i * 4;
+      data[o] = 128;
+      data[o + 1] = 128;
+      data[o + 2] = 128;
+      data[o + 3] = 255;
+    }
+    liquidCtx.putImageData(liquidImage, 0, 0);
+    neutralMap = liquidCanvas.toDataURL("image/png");
+    if (liquidMap) {
+      liquidMap.setAttribute("href", neutralMap);
+      liquidMap.setAttributeNS("http://www.w3.org/1999/xlink", "href", neutralMap);
+    }
+  })();
+  var waterOn = !reduce && !window.matchMedia("(pointer: coarse)").matches;
 
   var mouse = { x: -9999, y: -9999 };
   var targets = app.querySelectorAll(".parallax, .toy");
@@ -532,7 +564,7 @@
     var rect = strategySection.getBoundingClientRect();
     var total = strategySection.offsetHeight - window.innerHeight;
     var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
-    var scale = 0.72 + p * 7.4;
+    var scale = 1 + p * 8;
     var fade = p < 0.62 ? 1 : 1 - (p - 0.62) / 0.38;
     xLogo.style.transform = "translate(-50%,-50%) scale(" + scale.toFixed(3) + ")";
     xLogo.style.opacity = String(clamp(fade, 0, 1));
@@ -627,7 +659,7 @@
         if (duck.x < -70) duck.x = box.width + 20;
         if (duck.x > box.width + 40) duck.x = -60;
         if (duck.y < 20) duck.y = 20;
-        if (duck.y > box.height - 80) duck.y = box.height - 80;
+        if (duck.y > box.height - 140) duck.y = box.height - 140;
         var rot = Math.sin(now / 200 + duck.phase) * 10;
         duck.el.style.transform = "translate3d(" + duck.x.toFixed(1) + "px," + duck.y.toFixed(1) + "px,0) rotate(" + rot.toFixed(1) + "deg)";
       });
@@ -637,12 +669,33 @@
     var contactBox = contactSection.getBoundingClientRect();
     if (!reduce && contactBox.bottom > 0 && contactBox.top < window.innerHeight) drawHypno(now);
 
-    if (!reduce && ripples.length) {
-      liquidTick += 1;
-      if (liquidTick % 2 === 0) paintLiquid();
-    } else if (activeZone) {
-      activeZone.classList.remove("is-liquid");
-      activeZone = null;
+    if (!reduce) {
+      var artW = heroArt.clientWidth || 1;
+      var artH = heroArt.clientHeight || 1;
+      heroArt.querySelectorAll(".toy").forEach(function (toy, i) {
+        var sx = 0.55 + (i % 5) * 0.18;
+        var sy = 0.4 + (i % 4) * 0.16;
+        var x = (0.5 + 0.46 * Math.sin(now * 0.00028 * sx + i)) * artW - 24;
+        var y = (0.48 + 0.42 * Math.cos(now * 0.00022 * sy + i * 1.7)) * artH - 24;
+        var rot = Math.sin(now * 0.0009 * sx + i) * (18 + (i % 4) * 8);
+        toy.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + rot.toFixed(1) + "deg)";
+      });
+      cloud.querySelectorAll(".sticker").forEach(function (card, i) {
+        var dx = Math.sin(now / 1700 + i) * 6;
+        var dy = Math.cos(now / 2100 + i * 1.2) * 5;
+        var tilt = parseFloat(card.style.getPropertyValue("--tilt")) || 0;
+        card.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) rotate(" + (tilt + Math.sin(now / 2400 + i) * 1.5).toFixed(2) + "deg)";
+      });
+    }
+    if (waterOn && ripples.length) {
+      document.documentElement.classList.add("water");
+      paintLiquid();
+    } else if (document.documentElement.classList.contains("water")) {
+      document.documentElement.classList.remove("water");
+      if (liquidMap && neutralMap) {
+        liquidMap.setAttribute("href", neutralMap);
+        liquidMap.setAttributeNS("http://www.w3.org/1999/xlink", "href", neutralMap);
+      }
     }
     requestAnimationFrame(frame);
   }
@@ -653,34 +706,72 @@
     requestAnimationFrame(frame);
   }
 
+  var cursor = el("div", { class: "cursor", "aria-hidden": "true" });
+  cursor.innerHTML = ''
+    + '<svg class="hand hand-point" viewBox="0 0 64 80" aria-hidden="true">'
+    + '<path fill="#ffffff" stroke="#0B1220" stroke-width="2.5" stroke-linejoin="round" d="M28 3h10v22h8l3 8v12c0 10-8 16-18 16h-4c-10 0-16-6-16-16V33l6-6h7V3z"/>'
+    + '<path fill="#00AAFF" d="M31 7h5v20h6l2 6v10c0 7-5 11-12 11h-2c-7 0-11-4-11-11V33l4-4h6V7z"/>'
+    + '<path fill="#77CCFF" d="M32 7h3v16h-3z"/>'
+    + "</svg>";
+  document.body.appendChild(cursor);
+  var cursorReady = false;
+  function tryEnableCursor(event) {
+    if (cursorReady || reduce) return;
+    if (event && event.pointerType && event.pointerType !== "mouse") return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    cursor.style.display = "block";
+    var hand = cursor.querySelector(".hand-point");
+    var rect = hand.getBoundingClientRect();
+    if (rect.width > 8 && rect.height > 8) {
+      document.documentElement.classList.add("cursor-on");
+      cursorReady = true;
+    } else {
+      document.documentElement.classList.remove("cursor-on");
+      cursor.style.display = "none";
+    }
+  }
+  function layoutSkills() {
+    var cards = Array.prototype.slice.call(cloud.querySelectorAll(".sticker"));
+    var w = cloud.clientWidth || 1;
+    var cols = w < 980 ? 2 : 3;
+    var gap = 32;
+    var colW = (w - gap * (cols - 1)) / cols;
+    var heights = [];
+    for (var c = 0; c < cols; c++) heights.push(8 + (c % cols) * 26);
+    cards.forEach(function (card, i) {
+      card.style.width = Math.floor(colW - 6) + "px";
+      var col = i % cols;
+      var x = col * (colW + gap);
+      var y = heights[col];
+      card.style.left = Math.round(x) + "px";
+      card.style.top = Math.round(y) + "px";
+      heights[col] = y + card.offsetHeight + gap;
+    });
+    cloud.style.height = (Math.max.apply(null, heights) + 12) + "px";
+  }
+  layoutSkills();
+
   window.addEventListener("pointermove", function (event) {
     if (event.pointerType && event.pointerType !== "mouse") return;
     mouse.x = event.clientX;
     mouse.y = event.clientY;
-    var zone = event.target.closest && event.target.closest(".liquid");
-    document.querySelectorAll(".smear").forEach(function (node) { node.style.opacity = "0"; });
-    if (!zone || reduce) return;
-    if (zone !== activeZone) ripples = [];
-    var rect = zone.getBoundingClientRect();
-    var smear = zone.querySelector(".smear");
-    if (smear) {
-      smear.style.opacity = "";
-      smear.style.left = (event.clientX - rect.left) + "px";
-      smear.style.top = (event.clientY - rect.top) + "px";
-    }
-    activeZone = zone;
-    if (ripples.length < 6) {
-      ripples.push({
-        x: clamp((event.clientX - rect.left) / rect.width, 0, 1),
-        y: clamp((event.clientY - rect.top) / rect.height, 0, 1),
-        age: 0,
-        life: 26
-      });
-    }
+    tryEnableCursor(event);
+    if (cursorReady) cursor.style.transform = "translate3d(" + event.clientX + "px," + event.clientY + "px,0)";
+    if (!waterOn) return;
+    var rect = main.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (ripples.length > 7) ripples.shift();
+    ripples.push({
+      x: clamp((event.clientX - rect.left) / rect.width, 0, 1),
+      y: clamp((event.clientY - rect.top) / rect.height, 0, 1),
+      age: 0,
+      life: 28
+    });
   });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () {
     layoutFlock();
+    layoutSkills();
     updateX();
     updateFlag();
   });
