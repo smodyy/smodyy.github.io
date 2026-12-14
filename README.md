@@ -20,9 +20,11 @@
 - `mascot.png`
 - `favicon.svg`
 - `noise.png`
-- `outfit-latin.woff2`
+- `bricolage-latin.woff2`
 - `instrument-serif-regular.woff2`
 - `instrument-serif-italic.woff2`
+- `lenis.min.js`
+- `lenis.license.txt`
 - `OFL.txt`
 - `.nojekyll`
 
@@ -98,6 +100,31 @@ GitHub-акаунт сайту (`smodyy`) і хендл X (`smodyyy`) — різ
 Мову додаєте в `languages` → `items`: новий рядок у лапках. Рівні не пишіть.
 
 Цифри в розділі Proof міняєте в `proof` → `stats`. Пишіть їх так, як хочете бачити: `"5,146"` або `"~860"`. Разом із цифрами оновіть текст `note` і дату `asOf`.
+
+Кнопка, яка відкриває цифри, — це `revealLabel`. Підпис під картинкою — `meme` → `caption`.
+
+## Як замінити картинку перед цифрами
+
+Перед цифрами з’являється картинка. Зараз це маскот.
+
+1. Підготуйте нове зображення (PNG або JPG).
+2. Завантажте його в **корінь** репозиторію, поруч із `index.html`. Наприклад, файл `meme.png`.
+3. У `content.js` знайдіть `meme` і змініть рядок:
+
+```js
+src: "mascot.png",
+```
+
+на
+
+```js
+src: "meme.png",
+```
+
+4. За бажанням змініть `alt` (короткий опис картинки) і `caption` (підпис під нею).
+5. **Commit changes**.
+
+Якщо хочете лишити той самий маскот, нічого не міняйте: `src` уже `"mascot.png"`.
 
 ## Як замінити фото або аватар
 

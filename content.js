@@ -150,6 +150,17 @@ const SITE = {
     title: "Numbers from the account.",
     asOf: "14 Dec 2026",
     note: "Followers are the live count on 14 Dec 2026. Views, likes, and replies are the median per original post, across 71 originals from 14 Nov 2026 to 14 Dec 2026.",
+    // Кнопка, яка відкриває цифри. Самі числа лишаються в stats нижче.
+    revealLabel: "see numbers",
+    // Картинка перед цифрами. Щоб замінити: завантажте новий файл у корінь
+    // репозиторію і змініть src, або замініть mascot.png, якщо лишаєте це ім'я.
+    meme: {
+      src: "mascot.png",
+      alt: "smody mascot, seen from the back in a pink shirt",
+      width: 278,
+      height: 394,
+      caption: "fine. the receipts."
+    },
     stats: [
       { value: "5,146", label: "Followers" },
       { value: "~860", label: "Median views" },
@@ -275,6 +286,10 @@ const SITE = {
     skip: "Skip to content",
     menu: "Menu",
     close: "Close",
-    navLabel: "Sections"
+    navLabel: "Sections",
+    // Підписи курсора. Порожній рядок лишає кільце без слова.
+    cursorOpen: "open",
+    cursorView: "view",
+    cursorCopy: "copy"
   }
 };
