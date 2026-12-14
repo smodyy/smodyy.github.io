@@ -4,7 +4,6 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (!reduce) document.documentElement.classList.add("motion");
 
   function t(v) { return v == null ? "" : String(v); }
   function arr(v) { return Array.isArray(v) ? v : []; }
@@ -16,6 +15,7 @@
       if (value == null || value === false) return;
       if (key === "class") node.className = String(value);
       else if (key === "text") node.textContent = String(value);
+      else if (key === "html") node.innerHTML = String(value);
       else node.setAttribute(key, String(value));
     });
     for (var i = 2; i < arguments.length; i++) {
@@ -32,60 +32,113 @@
   }
 
   var ui = SITE.ui || {};
-  var heroData = SITE.hero || {};
-  var scene = SITE.scene || {};
+  var hero = SITE.hero || {};
+  var about = SITE.about || {};
+  var duel = SITE.duel || {};
   var strategy = SITE.strategy || {};
   var skills = SITE.skills || {};
-  var contactData = SITE.contact || {};
+  var contact = SITE.contact || {};
   var readoutData = SITE.readout || {};
-  var folderIds = arr(SITE.folders).map(function (folder) { return folder.id; });
   var app = document.getElementById("app");
   if (!app) return;
 
-  var field = el("canvas", { class: "field", "aria-hidden": "true" });
-  var cursor = el("div", { class: "cursor", "aria-hidden": "true" });
-  cursor.innerHTML = ""
-    + '<svg class="hand hand-point" viewBox="0 0 64 80" aria-hidden="true">'
-    + '<path fill="#ffffff" stroke="#0B1220" stroke-width="2.5" stroke-linejoin="round" d="M28 3h10v22h8l3 8v12c0 10-8 16-18 16h-4c-10 0-16-6-16-16V33l6-6h7V3z"/>'
-    + '<path fill="#00AAFF" d="M31 7h5v20h6l2 6v10c0 7-5 11-12 11h-2c-7 0-11-4-11-11V33l4-4h6V7z"/>'
-    + '<path fill="#77CCFF" d="M32 7h3v16h-3z"/>'
-    + "</svg>"
-    + '<svg class="hand hand-grab" viewBox="0 0 64 80" aria-hidden="true">'
-    + '<path fill="#ffffff" stroke="#0B1220" stroke-width="3" d="M10 28h44v34c0 6-6 10-14 10H22c-8 0-14-4-14-12z"/>'
-    + '<path fill="#00AAFF" d="M14 32h36v26c0 4-4 7-10 7H24c-6 0-10-3-10-8z"/>'
-    + '<path fill="#77CCFF" d="M18 32h6v16h-6zM28 32h6v16h-6zM38 32h6v16h-6z"/>'
-    + "</svg>";
+  var ICONS = {
+    pencil: '<svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(-38 40 40)"><rect x="32" y="8" width="16" height="46" rx="2" fill="#F6C445" stroke="#0B1220" stroke-width="3"/><rect x="32" y="8" width="16" height="12" fill="#77CCFF" stroke="#0B1220" stroke-width="3"/><path d="M32 54h16l-8 16z" fill="#0B1220"/></g></svg>',
+    mic: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="6" width="16" height="28" rx="8" fill="#0B1220"/><path d="M16 28a16 16 0 0 0 32 0" fill="none" stroke="#00AAFF" stroke-width="4"/><path d="M32 44v10M22 54h20" stroke="#0B1220" stroke-width="4" stroke-linecap="round"/></svg>',
+    folder: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18h18l4 6h30v28H6z" fill="#F6C445" stroke="#0B1220" stroke-width="3"/><path d="M6 28h52" stroke="#fff" stroke-width="3" opacity=".7"/></svg>',
+    chart: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="34" width="12" height="22" fill="#77CCFF" stroke="#0B1220" stroke-width="3"/><rect x="26" y="20" width="12" height="36" fill="#00AAFF" stroke="#0B1220" stroke-width="3"/><rect x="44" y="10" width="12" height="46" fill="#fff" stroke="#0B1220" stroke-width="3"/></svg>',
+    bubble: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H28l-12 12v-12H8a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#fff" stroke="#0B1220" stroke-width="3"/><circle cx="20" cy="27" r="3" fill="#00AAFF"/><circle cx="32" cy="27" r="3" fill="#00AAFF"/><circle cx="44" cy="27" r="3" fill="#00AAFF"/></svg>',
+    x: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 10h12l6 10 6-10h12L36 32l16 22H40l-8-12-8 12H12l16-22z" fill="#0B1220"/></svg>',
+    can: '<svg viewBox="0 0 64 80" aria-hidden="true"><rect x="20" y="4" width="24" height="10" rx="4" fill="#0B1220"/><rect x="16" y="12" width="32" height="58" rx="10" fill="#ff4f93" stroke="#0B1220" stroke-width="3"/><rect x="22" y="26" width="20" height="22" rx="2" fill="#fff"/><path d="M28 32h8l-2 10h-4z" fill="#0B1220"/></svg>'
+  };
 
-  var skip = el("a", { class: "skip", href: "#content", text: ui.skip || "Skip to content" });
+  var loader = el("div", { class: "loader", role: "status", "aria-label": ui.loading || "Loading" },
+    el("img", { src: "duck.svg", alt: "" }),
+    el("div", { class: "loader-bar", "aria-hidden": "true" }, el("span"))
+  );
+  var bar = loader.querySelector(".loader-bar span");
 
-  var hero = el("header", { class: "hero", id: "top" });
-  hero.appendChild(el("div", { class: "hero-copy panel" },
-    el("p", { class: "kicker", text: heroData.kicker || "" }),
-    el("h1", { text: heroData.title || SITE.brand || "smody" }),
-    el("p", { class: "lede", text: heroData.line || "" }),
-    el("p", { class: "hero-meta", text: heroData.meta || "" })
-  ));
-  var mascotSrc = safeUrl(scene.mascot) || "mascot.png";
-  hero.appendChild(el("div", { class: "scene" },
-    el("div", { class: "scene-stage" },
-      el("div", { class: "terminal", "aria-hidden": "true" },
-        el("div", { class: "term-bar" }),
-        el("div", { class: "term-screen" }, el("i"), el("i"), el("i"))
-      ),
-      el("img", {
-        class: "scene-mascot",
-        src: mascotSrc,
-        alt: scene.alt || "",
-        width: "427",
-        height: "552"
-      }),
-      el("div", { class: "platform", "aria-hidden": "true" })
+  var nav = el("header", { class: "nav" });
+  arr(SITE.nav).forEach(function (item) {
+    nav.appendChild(el("a", {
+      href: item.href || "#top",
+      class: item.logo ? "logo" : "",
+      text: item.label || ""
+    }));
+  });
+
+  var heroWords = el("h1");
+  arr(hero.words).forEach(function (word, index) {
+    var span = el("span", { class: "word", text: word });
+    span.style.transitionDelay = (index * 90) + "ms";
+    heroWords.appendChild(span);
+  });
+  var heroArt = el("div", { class: "hero-art" },
+    el("div", { class: "parallax", "data-depth": "14" },
+      el("div", { class: "bob" },
+        el("img", { src: "mascot.png", alt: hero.alt || "", width: "698", height: "932" })
+      )
     )
-  ));
+  );
+  ["pencil", "mic", "folder", "chart", "bubble", "x", "can"].forEach(function (name, index) {
+    heroArt.appendChild(el("div", {
+      class: "toy toy-" + name,
+      "data-depth": String(8 + index * 3),
+      html: '<div class="toy-bob">' + ICONS[name] + "</div>"
+    }));
+  });
+  var heroSection = el("section", { class: "hero", id: "top", "aria-label": SITE.brand || "smody" },
+    el("div", { class: "blob blob-a", "aria-hidden": "true" }),
+    el("div", { class: "blob blob-b", "aria-hidden": "true" }),
+    el("div", { class: "blob blob-c", "aria-hidden": "true" }),
+    el("div", { class: "hero-copy" },
+      heroWords,
+      el("p", { class: "lede", text: hero.line || "" })
+    ),
+    heroArt
+  );
+
+  var aboutSection = el("section", { class: "about", id: about.id || "about" },
+    el("div", { class: "about-grid" },
+      el("div", {},
+        el("p", { class: "kicker", text: about.kicker || "" }),
+        el("h2", { class: "display", text: about.title || "" }),
+        el("div", { class: "card reveal" },
+          el("h3", { text: about.cardTitle || "" }),
+          el("p", { text: about.text || "" })
+        )
+      ),
+      el("div", { class: "about-art parallax", "data-depth": "10" },
+        el("div", { class: "bob" },
+          el("img", { src: "mascot.png", alt: "", width: "698", height: "932" })
+        )
+      )
+    )
+  );
+
+  var points = el("ul");
+  arr(duel.points).forEach(function (point) {
+    points.appendChild(el("li", { text: point }));
+  });
+  var pond = el("div", { class: "pond", "aria-hidden": "true" });
+  for (var d = 0; d < 6; d++) {
+    pond.appendChild(el("img", { class: "duck", src: "duck.svg", alt: "" }));
+  }
+  var duelSection = el("section", { class: "duel", id: duel.id || "duel" },
+    el("p", { class: "kicker", text: duel.kicker || "" }),
+    el("img", { class: "lockup", src: "duel-lockup.webp", alt: duel.title || "Duel Duck" }),
+    el("div", { class: "duel-card reveal" },
+      el("h3", { text: duel.role || "" }),
+      el("p", { class: "when", text: duel.when || "" }),
+      points,
+      el("p", { class: "credit", text: duel.credit || "" })
+    ),
+    pond
+  );
 
   var stepList = el("ol", { class: "steps" });
   arr(strategy.steps).forEach(function (step, index) {
-    stepList.appendChild(el("li", { class: "panel" },
+    stepList.appendChild(el("li", { class: "reveal" },
       el("span", { class: "num", text: String(index + 1) }),
       el("div", {},
         el("h3", { text: step.title || "" }),
@@ -93,93 +146,54 @@
       )
     ));
   });
-  var strategySection = el("section", { class: "section", id: "strategy" },
-    el("div", { class: "wrap" },
-      el("p", { class: "kicker", text: strategy.eyebrow || "" }),
-      el("h2", { text: strategy.title || "" }),
-      stepList
-    )
+  var strategySection = el("section", { class: "strategy", id: strategy.id || "strategy" },
+    el("p", { class: "kicker", text: strategy.kicker || "" }),
+    el("h2", { class: "display", text: strategy.title || "" }),
+    stepList
   );
 
-  var skillGrid = el("div", { class: "skill-grid" });
-  arr(skills.items).forEach(function (item) {
-    skillGrid.appendChild(el("article", { class: "skill panel" },
+  var cloud = el("div", { class: "skill-cloud" });
+  var tilts = [-1.6, 1.4, -0.8, 1.8, -1.2, 0.7, -1.8, 1.1, -0.5];
+  arr(skills.items).forEach(function (item, index) {
+    var sticker = el("article", {
+      class: "sticker reveal" + (item.wide ? " wide" : "")
+    },
       el("h3", { text: item.name || "" }),
       el("p", { text: item.caption || "" })
-    ));
+    );
+    sticker.style.setProperty("--tilt", tilts[index % tilts.length] + "deg");
+    cloud.appendChild(sticker);
   });
-  var skillsSection = el("section", { class: "section", id: "skills" },
-    el("div", { class: "wrap" },
-      el("p", { class: "kicker", text: skills.eyebrow || "" }),
-      el("h2", { text: skills.title || "" }),
-      skillGrid
-    )
+  var skillsSection = el("section", { class: "skills", id: skills.id || "skills" },
+    el("p", { class: "kicker", text: skills.kicker || "" }),
+    el("h2", { class: "display", text: skills.title || "" }),
+    cloud
   );
 
-  var desk = el("div", { class: "desk" });
-  var folderButtons = {};
-  arr(SITE.folders).forEach(function (folder) {
-    var button = el("button", {
-      type: "button",
-      class: "folder",
-      "data-folder": folder.id,
-      text: ""
-    });
-    button.appendChild(el("span", { class: "folder-icon", "aria-hidden": "true" }));
-    button.appendChild(el("span", { class: "folder-label", text: folder.label || folder.id }));
-    folderButtons[folder.id] = button;
-    desk.appendChild(button);
-  });
-  var filesSection = el("section", { class: "section files", id: "files", "aria-label": ui.files || "Files" },
-    el("div", { class: "wrap" },
-      el("h2", { text: ui.files || "Files" }),
-      desk
-    )
-  );
-
-  function external(href) { return /^https?:/i.test(href); }
-  function makeTile(item) {
+  var pills = el("div", { class: "pills" });
+  arr(contact.items).forEach(function (item) {
     var href = safeUrl(item.href);
     var node;
     if (item.copy) {
-      node = el("button", { type: "button", class: "tile", "data-copy": item.copy });
+      node = el("button", { type: "button", class: "pill", "data-copy": item.copy });
       node.dataset.copyLabel = item.caption || item.copy;
-    } else if (href) {
-      node = el("a", { class: "tile", href: href });
-      if (external(href)) {
+    } else {
+      node = el("a", { class: "pill", href: href || "#" });
+      if (/^https?:/i.test(href)) {
         node.target = "_blank";
         node.rel = "noopener noreferrer";
       }
-      if (/\.pdf($|\?)/i.test(href)) node.setAttribute("download", "");
-    } else {
-      node = el("div", { class: "tile" });
     }
-    node.appendChild(el("span", { text: item.name || "" }));
-    node.appendChild(captionStrong(item.caption || ""));
-    return node;
-  }
-  function captionStrong(text) {
-    var strong = el("strong");
-    var at = text.indexOf("@");
-    if (at > 1 && text.indexOf(" ") === -1) {
-      strong.appendChild(document.createTextNode(text.slice(0, at + 1)));
-      strong.appendChild(document.createElement("wbr"));
-      strong.appendChild(document.createTextNode(text.slice(at + 1)));
-    } else {
-      strong.textContent = text;
-    }
-    return strong;
-  }
-
-  var contactGrid = el("div", { class: "contact-grid" });
-  arr(contactData.items).forEach(function (item) { contactGrid.appendChild(makeTile(item)); });
-  var contact = el("section", { class: "section contact", id: "contact" },
-    el("div", { class: "wrap" },
-      el("p", { class: "kicker", text: contactData.eyebrow || "" }),
-      el("h2", { text: contactData.title || "" }),
-      el("p", { class: "section-intro", text: contactData.line || "" }),
-      contactGrid
-    )
+    node.appendChild(el("strong", { text: item.name || "" }));
+    node.appendChild(el("span", { text: item.caption || "" }));
+    pills.appendChild(node);
+  });
+  var contactSection = el("section", { class: "contact", id: contact.id || "contact" },
+    el("p", { class: "kicker", text: contact.kicker || "" }),
+    el("h2", { class: "display", text: contact.title || "" }),
+    el("p", { class: "lede", text: contact.line || "" }),
+    pills,
+    el("img", { class: "finale", src: "mascot.png", alt: "", width: "698", height: "932" })
   );
 
   var flag = el("button", {
@@ -190,7 +204,7 @@
     "aria-expanded": "false",
     text: readoutData.label || "important to read"
   });
-  var readoutClose = el("button", { type: "button", class: "back", text: ui.close || "Close" });
+  var readoutClose = el("button", { type: "button", class: "pill", text: ui.close || "Close" });
   var readout = el("div", {
     class: "readout",
     id: "readout",
@@ -203,62 +217,13 @@
     el("p", { text: readoutData.line || "" })
   ));
 
-  var views = {};
-  function addItems(view, block) {
-    var inner = el("div", { class: "view-inner" });
-    inner.appendChild(el("button", {
-      type: "button",
-      class: "back",
-      "data-close": "1",
-      text: ui.back || "Close"
-    }));
-    inner.appendChild(el("h2", { class: "view-title", text: block.title || "" }));
-    arr(block.items).forEach(function (item) {
-      var card = el("article", { class: "item" });
-      card.appendChild(el("h3", { text: item.name || "" }));
-      var caption = el("p");
-      var href = safeUrl(item.href);
-      if (href) {
-        var link = el("a", { href: href, text: item.caption || "" });
-        if (external(href)) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-        if (/\.pdf($|\?)/i.test(href)) link.setAttribute("download", "");
-        caption.appendChild(link);
-      } else if (item.copy) {
-        var button = el("button", { type: "button", "data-copy": item.copy, text: item.caption || "" });
-        button.dataset.copyLabel = item.caption || item.copy;
-        caption.appendChild(button);
-      } else {
-        caption.textContent = item.caption || "";
-      }
-      card.appendChild(caption);
-      inner.appendChild(card);
-    });
-    view.appendChild(inner);
-  }
-  arr(SITE.folders).forEach(function (folder) {
-    var block = SITE[folder.id];
-    if (!block) return;
-    var view = el("section", {
-      class: "view",
-      id: "view-" + folder.id,
-      hidden: "hidden",
-      "aria-label": block.title || folder.label || folder.id
-    });
-    addItems(view, block);
-    views[folder.id] = view;
-  });
-
-  var main = el("main", { id: "content" }, hero, strategySection, skillsSection, filesSection, contact);
-  app.appendChild(field);
-  app.appendChild(cursor);
-  app.appendChild(skip);
+  var main = el("main", { id: "content" }, heroSection, aboutSection, duelSection, strategySection, skillsSection, contactSection);
+  app.appendChild(loader);
+  app.appendChild(el("a", { class: "skip", href: "#content", text: ui.skip || "Skip to content" }));
+  app.appendChild(nav);
   app.appendChild(main);
   app.appendChild(flag);
   app.appendChild(readout);
-  Object.keys(views).forEach(function (id) { app.appendChild(views[id]); });
 
   if (SITE.meta && SITE.meta.title) document.title = SITE.meta.title;
   if (SITE.meta && SITE.meta.description) {
@@ -267,7 +232,8 @@
   }
 
   var lenis = null;
-  if (!reduce && finePointer && typeof window.Lenis === "function") {
+  function startLenis() {
+    if (reduce || !finePointer || typeof window.Lenis !== "function" || lenis) return;
     try {
       lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false, wheelMultiplier: 0.95 });
       (function raf(time) {
@@ -279,144 +245,14 @@
     }
   }
 
-  var openId = "";
-  var diving = false;
-  var diveTimer = 0;
-  var dissolveNode = null;
-
   function syncLock() {
-    var locked = !!openId || !readout.hidden;
-    document.body.classList.toggle("in-folder", !!openId);
+    var locked = !readout.hidden;
     document.body.style.overflow = locked ? "hidden" : "";
     if (lenis) {
       if (locked) lenis.stop();
       else lenis.start();
     }
   }
-  function showView(id) {
-    Object.keys(views).forEach(function (key) {
-      var node = views[key];
-      var on = key === id;
-      if (on) node.hidden = false;
-      node.classList.toggle("is-open", on);
-      if (on) node.scrollTop = 0;
-      else node.hidden = true;
-    });
-    syncLock();
-  }
-  function reveal(view) {
-    var items = view.querySelectorAll(".item");
-    if (reduce || !("IntersectionObserver" in window)) {
-      items.forEach(function (item) { item.classList.add("is-in"); });
-      return;
-    }
-    if (items[0]) items[0].classList.add("is-in");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) entry.target.classList.add("is-in");
-      });
-    }, { root: view, threshold: 0.35 });
-    items.forEach(function (item) { io.observe(item); });
-  }
-  function finishOpen(id) {
-    if (openId !== id) return;
-    var wanted = (location.hash || "").replace("#", "");
-    if (wanted !== id) {
-      diving = false;
-      openId = "";
-      desk.classList.remove("is-dim");
-      Object.keys(folderButtons).forEach(function (key) {
-        folderButtons[key].classList.remove("is-zooming");
-      });
-      showView("");
-      syncHash();
-      return;
-    }
-    showView(id);
-    reveal(views[id]);
-    desk.classList.remove("is-dim");
-    if (folderButtons[id]) folderButtons[id].classList.remove("is-zooming");
-    diving = false;
-    var closeBtn = views[id].querySelector("[data-close]");
-    if (closeBtn) closeBtn.focus();
-  }
-  function pixelDissolve(done) {
-    if (reduce) { done(); return; }
-    if (dissolveNode) dissolveNode.remove();
-    var canvas = el("canvas", { class: "dissolve", "aria-hidden": "true" });
-    dissolveNode = canvas;
-    document.body.appendChild(canvas);
-    var ctx = canvas.getContext("2d");
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    canvas.width = w;
-    canvas.height = h;
-    var bits = [];
-    for (var i = 0; i < 90; i++) {
-      bits.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        s: 8 + Math.random() * 18,
-        v: 40 + Math.random() * 80,
-        color: i % 2 ? "#00AAFF" : "#77CCFF"
-      });
-    }
-    var start = performance.now();
-    function tick(now) {
-      if (dissolveNode !== canvas) return;
-      var p = Math.min(1, (now - start) / 520);
-      ctx.clearRect(0, 0, w, h);
-      bits.forEach(function (bit) {
-        ctx.globalAlpha = 1 - p;
-        ctx.fillStyle = bit.color;
-        ctx.fillRect(bit.x, bit.y - p * bit.v, bit.s, bit.s);
-      });
-      if (p < 1) requestAnimationFrame(tick);
-      else {
-        canvas.remove();
-        if (dissolveNode === canvas) dissolveNode = null;
-        done();
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-  function openFolder(id) {
-    if (!views[id] || openId === id) return;
-    if (diving) return;
-    diving = true;
-    openId = id;
-    desk.classList.add("is-dim");
-    var button = folderButtons[id];
-    if (button && !reduce) button.classList.add("is-zooming");
-    window.clearTimeout(diveTimer);
-    diveTimer = window.setTimeout(function () {
-      if (openId !== id) return;
-      pixelDissolve(function () { finishOpen(id); });
-    }, reduce ? 0 : 420);
-  }
-  function closeFolder() {
-    window.clearTimeout(diveTimer);
-    if (dissolveNode) {
-      dissolveNode.remove();
-      dissolveNode = null;
-    }
-    openId = "";
-    showView("");
-    desk.classList.remove("is-dim");
-    Object.keys(folderButtons).forEach(function (id) {
-      folderButtons[id].classList.remove("is-zooming");
-    });
-    diving = false;
-  }
-  function syncHash() {
-    var id = (location.hash || "").replace("#", "");
-    if (folderIds.indexOf(id) === -1) {
-      if (openId || document.querySelector(".view.is-open")) closeFolder();
-      return;
-    }
-    if (id !== openId) openFolder(id);
-  }
-
   function openReadout() {
     readout.hidden = false;
     flag.setAttribute("aria-expanded", "true");
@@ -430,190 +266,156 @@
     syncLock();
     flag.focus();
   }
-
   flag.addEventListener("click", openReadout);
   readoutClose.addEventListener("click", closeReadout);
   readout.addEventListener("click", function (event) {
     if (event.target === readout) closeReadout();
   });
-  desk.addEventListener("click", function (event) {
-    var button = event.target.closest && event.target.closest("[data-folder]");
-    if (!button) return;
-    location.hash = button.getAttribute("data-folder");
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeReadout();
   });
+
   document.addEventListener("click", function (event) {
-    if (event.target.closest && event.target.closest("[data-close]")) {
-      if (location.hash) location.hash = "";
-      else closeFolder();
+    var link = event.target.closest && event.target.closest("a[href^='#']");
+    if (link) {
+      var id = (link.getAttribute("href") || "").slice(1);
+      var target = document.getElementById(id);
+      if (target) {
+        event.preventDefault();
+        if (lenis) lenis.scrollTo(target, { offset: -72 });
+        else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
     }
     var copyButton = event.target.closest && event.target.closest("[data-copy]");
-    if (!copyButton || copyButton === event.target.closest("[data-close]")) return;
+    if (!copyButton) return;
     var value = copyButton.getAttribute("data-copy") || "";
-    var strong = copyButton.querySelector("strong");
-    var original = copyButton.dataset.copyLabel || (strong ? strong.textContent : copyButton.textContent);
+    var label = copyButton.querySelector("span");
+    var original = copyButton.dataset.copyLabel || (label ? label.textContent : "");
     var write = navigator.clipboard && window.isSecureContext
       ? navigator.clipboard.writeText(value)
       : Promise.reject();
     write.then(function () {
-      if (strong) strong.textContent = ui.copied || "Copied";
-      else copyButton.textContent = ui.copied || "Copied";
-      window.setTimeout(function () {
-        if (strong) strong.textContent = original;
-        else copyButton.textContent = original;
-      }, 1200);
+      if (label) label.textContent = ui.copied || "Copied";
+      window.setTimeout(function () { if (label) label.textContent = original; }, 1200);
     }).catch(function () {});
   });
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
-    if (!readout.hidden) {
-      closeReadout();
-      return;
-    }
-    if (location.hash || openId) location.hash = "";
+
+  var reveals = app.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (node) { node.classList.add("is-in"); });
+  } else {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealIO.unobserve(entry.target);
+      });
+    }, { threshold: 0.22, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (node) { revealIO.observe(node); });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var darkIO = new IntersectionObserver(function (entries) {
+      document.body.classList.toggle("on-dark", entries[0].isIntersecting && entries[0].intersectionRatio > 0.28);
+    }, { threshold: [0.28, 0.5] });
+    darkIO.observe(contactSection);
+  }
+
+  var ducks = [];
+  pond.querySelectorAll(".duck").forEach(function (node, index) {
+    ducks.push({
+      el: node,
+      x: 0,
+      speed: 0.55,
+      vx: 0.4,
+      hop: 0,
+      phase: index * 1.2,
+      base: 8 + (index % 2) * 10
+    });
   });
-  window.addEventListener("hashchange", syncHash);
+  function layoutDucks() {
+    var width = pond.clientWidth || 1;
+    ducks.forEach(function (duck, index) {
+      if (!reduce) duck.el.style.left = "0px";
+      duck.x = ((index + 0.3) / ducks.length) * width;
+    });
+  }
+  layoutDucks();
 
-  var mouse = { x: -4000, y: -4000 };
-  var cursorReady = false;
-  var fieldCtx = field.getContext("2d");
-
-  function cellHash(x, y) {
-    var n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return (n ^ (n >>> 16)) >>> 0;
-  }
-  function resizeField() {
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    field.width = Math.max(1, Math.round(w * dpr));
-    field.height = Math.max(1, Math.round(h * dpr));
-  }
-  function drawGlyph(ctx, x, y, size, kind, color, alpha, weight) {
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
-    var stroke = weight;
-    ctx.fillRect(x, y, size, stroke);
-    ctx.fillRect(x, y + size - stroke, size, stroke);
-    ctx.fillRect(x, y, stroke, size);
-    ctx.fillRect(x + size - stroke, y, stroke, size);
-    var pad = Math.max(7, size * 0.24);
-    var x0 = x + pad;
-    var y0 = y + pad;
-    var inner = size - pad * 2;
-    var midX = x + (size - stroke) / 2;
-    var midY = y + (size - stroke) / 2;
-    if (kind === 0 || kind === 2) ctx.fillRect(x0, midY, inner, stroke);
-    if (kind === 1 || kind === 2) ctx.fillRect(midX, y0, stroke, inner);
-    if (kind === 3 || kind === 5) {
-      for (var i = 0; i < 6; i++) ctx.fillRect(x0 + (inner * i) / 6, y0 + (inner * i) / 6, stroke + 1, stroke + 1);
-    }
-    if (kind === 4 || kind === 5) {
-      for (var j = 0; j < 6; j++) ctx.fillRect(x0 + inner - stroke - (inner * j) / 6, y0 + (inner * j) / 6, stroke + 1, stroke + 1);
-    }
-    if (kind === 6) ctx.fillRect(x0, y0, inner, inner);
-  }
-  function stepField(now) {
-    if (!fieldCtx) return;
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    fieldCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    fieldCtx.fillStyle = "#8fd0ff";
-    fieldCtx.fillRect(0, 0, w, h);
-    var cell = w < 700 ? 36 : 48;
-    var ox = now * 0.006;
-    var oy = now * 0.004;
-    var radius = w < 700 ? 118 : 176;
-    var colors = ["#00AAFF", "#ffffff", "#e7f6ff", "#0677c8"];
-    var gx0 = Math.floor(ox / cell) - 1;
-    var gy0 = Math.floor(oy / cell) - 1;
-    var gx1 = gx0 + Math.ceil(w / cell) + 3;
-    var gy1 = gy0 + Math.ceil(h / cell) + 3;
-    var gx, gy, hash, x, y, dist, inside, wave, alpha, color, weight;
-    for (gy = gy0; gy <= gy1; gy++) {
-      for (gx = gx0; gx <= gx1; gx++) {
-        hash = cellHash(gx, gy);
-        x = gx * cell - ox;
-        y = gy * cell - oy;
-        dist = Math.hypot(x + cell * 0.5 - mouse.x, y + cell * 0.5 - mouse.y);
-        inside = mouse.x > -1000 && dist < radius;
-        wave = 0.5 + 0.5 * Math.sin(now * 0.00045 + (hash % 628) * 0.01);
-        alpha = inside ? 0.72 + 0.28 * (1 - dist / radius) : 0.22 + wave * 0.28;
-        color = inside ? (hash % 2 ? "#ffffff" : "#00AAFF") : colors[hash % 4];
-        weight = inside ? 3 : 2;
-        drawGlyph(fieldCtx, x, y, cell, hash % 7, color, alpha, weight);
-      }
-    }
-    if (mouse.x > -1000) {
-      fieldCtx.globalAlpha = 0.9;
-      fieldCtx.strokeStyle = "#ffffff";
-      fieldCtx.lineWidth = 2;
-      fieldCtx.beginPath();
-      fieldCtx.arc(mouse.x, mouse.y, radius, 0, Math.PI * 2);
-      fieldCtx.stroke();
-    }
-    fieldCtx.globalAlpha = 1;
-  }
-
-  function placeCursor() {
-    if (!cursorReady) return;
-    cursor.style.transform = "translate3d(" + mouse.x.toFixed(1) + "px," + mouse.y.toFixed(1) + "px,0)";
-  }
-  function tryEnableCursor() {
-    if (cursorReady) return;
-    if (window.matchMedia("(pointer: coarse)").matches && !finePointer) return;
-    try {
-      cursor.style.display = "block";
-      var hand = cursor.querySelector(".hand-point");
-      var rect = hand.getBoundingClientRect();
-      if (!(rect.width > 8 && rect.height > 8)) throw new Error("cursor");
-      document.documentElement.classList.add("cursor-on");
-      cursorReady = true;
-    } catch (error) {
-      document.documentElement.classList.remove("cursor-on");
-      cursor.style.display = "none";
-      cursorReady = false;
-    }
-  }
-
-  var loopOn = false;
+  var mouse = { x: -9999, y: -9999 };
+  var targets = app.querySelectorAll(".parallax, .toy");
+  var running = false;
   function frame(now) {
-    if (!loopOn) return;
-    placeCursor();
-    if (!reduce) stepField(now);
+    if (!running) return;
+    var cx = window.innerWidth / 2;
+    var cy = window.innerHeight / 2;
+    targets.forEach(function (node) {
+      var depth = Number(node.getAttribute("data-depth")) || 10;
+      var dx = (mouse.x - cx) / cx;
+      var dy = (mouse.y - cy) / cy;
+      if (mouse.x < -1000) { dx = 0; dy = 0; }
+      node.style.transform = "translate3d(" + (dx * depth).toFixed(2) + "px," + (dy * depth * 0.6).toFixed(2) + "px,0)";
+    });
+    var pondBox = pond.getBoundingClientRect();
+    var visible = pondBox.bottom > 0 && pondBox.top < window.innerHeight;
+    if (visible) {
+      var mx = mouse.x - pondBox.left;
+      var my = mouse.y - pondBox.top;
+      ducks.forEach(function (duck) {
+        duck.x += duck.vx;
+        if (duck.x > pondBox.width + 90) duck.x = -100;
+        var dx = duck.x - mx;
+        var dy = pondBox.height - duck.base - my;
+        var dist = Math.hypot(dx, dy);
+        if (mouse.x > -1000 && dist < 130) {
+          duck.vx = Math.min(3.4, duck.speed + (130 - dist) * 0.02);
+          duck.hop = Math.min(42, duck.hop + 1.6);
+        } else {
+          duck.vx += (duck.speed - duck.vx) * 0.04;
+          duck.hop *= 0.9;
+        }
+        var bobY = Math.sin(now / 220 + duck.phase) * 7;
+        var rot = Math.sin(now / 180 + duck.phase) * 8 + (duck.vx - duck.speed) * 6;
+        duck.el.style.transform = "translate3d(" + duck.x.toFixed(1) + "px," + (-(bobY + duck.hop)).toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg)";
+      });
+    }
     requestAnimationFrame(frame);
   }
-  function startLoop() {
-    if (reduce || loopOn) return;
-    loopOn = true;
+  function startMotion() {
+    if (reduce || running) return;
+    running = true;
     requestAnimationFrame(frame);
   }
-  resizeField();
-  if (!reduce) {
-    stepField(performance.now());
-    startLoop();
-  }
-
   window.addEventListener("pointermove", function (event) {
     if (event.pointerType && event.pointerType !== "mouse") return;
     mouse.x = event.clientX;
     mouse.y = event.clientY;
-    tryEnableCursor();
-    placeCursor();
-    var grab = event.target.closest && event.target.closest("[data-gesture='grab']");
-    cursor.classList.toggle("is-grab", !!grab);
   });
-  window.addEventListener("pointerdown", function (event) {
-    if (!event.pointerType || event.pointerType === "mouse") cursor.classList.add("is-down");
-  });
-  window.addEventListener("pointerup", function () { cursor.classList.remove("is-down"); });
-  window.addEventListener("pointercancel", function () { cursor.classList.remove("is-down"); });
-  window.addEventListener("resize", resizeField);
+  window.addEventListener("resize", layoutDucks);
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) loopOn = false;
-    else startLoop();
+    if (document.hidden) running = false;
+    else startMotion();
   });
 
-  syncHash();
+  function finishLoad() {
+    document.body.classList.add("is-ready");
+    loader.classList.add("is-done");
+    window.setTimeout(function () {
+      if (loader.parentNode) loader.remove();
+    }, reduce ? 0 : 480);
+    startLenis();
+    startMotion();
+  }
+  if (reduce) {
+    bar.style.transform = "scaleX(1)";
+    finishLoad();
+  } else {
+    var started = performance.now();
+    (function grow(now) {
+      var p = Math.min(1, (now - started) / 900);
+      bar.style.transform = "scaleX(" + p + ")";
+      if (p < 1) requestAnimationFrame(grow);
+      else finishLoad();
+    })(started);
+  }
 })();

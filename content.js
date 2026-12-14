@@ -1,7 +1,7 @@
 // Увесь видимий текст сайту — у цьому файлі.
 // Міняйте слова в лапках. Не видаляйте коми, лапки та дужки { } [ ].
 // Бренд лише smody. Хендл X: smodyyy.
-// Цифри переглядів і лайків сюди не пишіть: вони швидко старіють.
+// Не пишіть перегляди, лайки, рік у підвалі і слово kapsho.
 
 const SITE = {
   siteUrl: "https://smodyy.github.io",
@@ -14,20 +14,43 @@ const SITE = {
     description: "Oleh Maksymov (smody). X account growth and community management for web3 teams. Remote from Poland (CET). Open to work."
   },
 
+  nav: [
+    { href: "#strategy", label: "strategy" },
+    { href: "#top", label: "smody", logo: true },
+    { href: "#about", label: "about" }
+  ],
+
   hero: {
-    kicker: "X growth · community",
-    title: "smody",
-    line: "Account growth and community management for web3 teams.",
-    meta: "Oleh Maksymov · Poland (CET) · Remote · Open to work"
+    words: ["smody.", "X growth", "and community."],
+    line: "For web3 teams. Open to work.",
+    alt: "smody, glitchy black hair, pink shirt"
   },
 
-  scene: {
-    mascot: "mascot.png",
-    alt: "smody at a small terminal, pink shirt, glitchy black hair"
+  about: {
+    id: "about",
+    kicker: "about",
+    title: "Oleh Maksymov",
+    cardTitle: "Poland, CET",
+    text: "Remote. I run the account, the Discord, and the week in between."
+  },
+
+  duel: {
+    id: "duel",
+    kicker: "experience",
+    title: "Duel Duck",
+    role: "Community manager",
+    when: "March to November 2026",
+    points: [
+      "Ran the Discord. Mostly tech support, plus the chat.",
+      "Led the ambassador program as the only person on it. Reviewed their tasks and gave feedback on budget.",
+      "The bridge between the ambassadors and the team."
+    ],
+    credit: "Duck mark from the Duel Duck brand kit."
   },
 
   strategy: {
-    eyebrow: "Strategy",
+    id: "strategy",
+    kicker: "strategy",
     title: "How an account gets taken over.",
     steps: [
       { title: "Read who is already there", text: "Followers, following, and who actually replies. The list is the brief." },
@@ -40,59 +63,32 @@ const SITE = {
   },
 
   skills: {
-    eyebrow: "Skills",
+    id: "skills",
+    kicker: "skills",
     title: "What I actually use.",
     items: [
-      { name: "Google Sheets", caption: "Boring on purpose. Boring things are how an account stays honest." },
-      { name: "The right audience", caption: "Regions, niches, lists. Growth aimed somewhere, not sprayed." },
-      { name: "Content for those people", caption: "Written for one reader. NFT, Solana, founders." },
+      { name: "X growth", caption: "Voice, a weekly plan, then the sheet." },
+      { name: "Community management", caption: "The room after the announcement." },
+      { name: "Discord", caption: "Tickets, chat, the people who stay." },
+      { name: "Ambassador programs", caption: "Tasks, review, one point of contact." },
+      { name: "Google Sheets", caption: "Yep, I like boring things. Boring things always win, iykyk", wide: true },
       { name: "Figma", caption: "When a post needs to look considered." },
-      { name: "Canva", caption: "The fast pass. Same day, still on brief." },
-      { name: "AI agents", caption: "Sorting and first drafts. What ships is still a decision." },
+      { name: "Canva", caption: "Same day. Still on brief." },
       { name: "AI video", caption: "Short video, when the post needs to move." },
-      { name: "Community marketing", caption: "Discord and ambassador programs. Run solo at Duel Duck." },
-      { name: "X growth", caption: "The account itself. Voice, a weekly plan, then the sheet." }
-    ]
-  },
-
-  folders: [
-    { id: "tools", label: "Tools" },
-    { id: "work", label: "Work" }
-  ],
-
-  tools: {
-    title: "Tools",
-    items: [
-      { name: "Google Sheets", caption: "The tracking file. Posts, replies, what moved." },
-      { name: "Figma", caption: "Layouts, when a visual has to be exact." },
-      { name: "Canva", caption: "The quick visual. Still on brief." },
-      { name: "AI agents", caption: "Research, sorting, a first draft. I edit before it posts." },
-      { name: "AI video", caption: "Short cuts for posts that need motion." }
-    ]
-  },
-
-  work: {
-    title: "Work",
-    items: [
-      { name: "X growth and ghostwriting", caption: "Voice, a weekly plan, lists. For my own account and for teams." },
-      { name: "Community, Discord", caption: "Chat, tickets, the people who stay after the announcement." },
-      { name: "Ambassador programs", caption: "Tasks, review, one point of contact. I ran Duel Duck's solo." },
-      { name: "Campaign posts", caption: "Creator-agency work, including MMIX Activation. Video when the post needs it." },
-      { name: "Duel Duck", caption: "Community manager, March to November 2026." },
-      { name: "Own account", caption: "Since December 2024. NFT and Solana. Still the same sheet." }
+      { name: "AI agents", caption: "Sorting and first drafts. What ships is still a decision." }
     ]
   },
 
   contact: {
-    eyebrow: "Contact",
+    id: "contact",
+    kicker: "contact",
     title: "Open to work.",
-    line: "Poland, CET. Remote. Tell me the account and what you want it to do.",
+    line: "Poland, CET. Remote. Tell me the account.",
     items: [
       { name: "X", caption: "@smodyyy", href: "https://x.com/smodyyy" },
       { name: "Telegram", caption: "t.me/smoooody", href: "https://t.me/smoooody" },
       { name: "Email", caption: "smodycontct@gmail.com", href: "mailto:smodycontct@gmail.com" },
-      { name: "Discord", caption: "smodyyy", copy: "smodyyy" },
-      { name: "CV", caption: "PDF", href: "cv.pdf" }
+      { name: "Discord", caption: "smodyyy", copy: "smodyyy" }
     ]
   },
 
@@ -102,13 +98,9 @@ const SITE = {
   },
 
   ui: {
-    back: "Close",
     close: "Close",
     skip: "Skip to content",
-    files: "Files",
-    cursorView: "view",
-    cursorCopy: "copy",
-    cursorOpen: "open",
-    copied: "Copied"
+    copied: "Copied",
+    loading: "Loading"
   }
 };
