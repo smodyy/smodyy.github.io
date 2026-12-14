@@ -18,6 +18,7 @@
 - `content.js`
 - `README.md`
 - `mascot.png`
+- `mascot-mini.png`
 - `duck.svg`
 - `duel-lockup.webp`
 - `favicon.svg`
@@ -44,7 +45,9 @@
 
 - `hero` → `words` — три великі рядки. `line` — рядок під ними.
 - `about` — ім'я, місто, короткий текст картки.
-- `duel` — роль у Duel Duck. Не вигадуйте цифри. Качка на сторінці — офіційний знак з їхнього brand kit.
+- `about` — рядок `kicker` і велике ім'я. Факти в `facts`.
+- `duel` — роль у Duel Duck. Не вигадуйте цифри і не пишіть бюджет.
+- `contact` — запрошення написати. Посилання в `items`.
 - `strategy` → `steps` — шість кроків `{ title, text }`.
 - `skills` → `items` — картки `{ name, caption }`.
 - `contact` → `items` — посилання `{ name, caption, href }` або кнопка копіювання `{ name, caption, copy }`.

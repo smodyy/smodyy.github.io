@@ -28,10 +28,14 @@ const SITE = {
 
   about: {
     id: "about",
-    kicker: "about",
-    title: "Oleh Maksymov",
-    cardTitle: "Poland, CET",
-    text: "Remote. I run the account, the Discord, and the week in between."
+    kicker: "my name is",
+    title: "Oleh",
+    facts: [
+      "Oleh Maksymov",
+      "Poland, CET",
+      "Remote",
+      "The account, the Discord, and the week in between."
+    ]
   },
 
   duel: {
@@ -41,11 +45,11 @@ const SITE = {
     role: "Community manager",
     when: "March to November 2026",
     points: [
-      "Ran the Discord. Mostly tech support, plus the chat.",
-      "Led the ambassador program as the only person on it. Reviewed their tasks and gave feedback on budget.",
+      "Responsible for the ambassador program, and for its results.",
+      "Ran the Discord: tech support and the chat.",
       "The bridge between the ambassadors and the team."
     ],
-    credit: "Duck mark from the Duel Duck brand kit."
+    foot: "forever duckish"
   },
 
   strategy: {
@@ -69,21 +73,23 @@ const SITE = {
     items: [
       { name: "X growth", caption: "Voice, a weekly plan, then the sheet." },
       { name: "Community management", caption: "The room after the announcement." },
-      { name: "Discord", caption: "Tickets, chat, the people who stay." },
+      { name: "Discord", caption: "Server setup and configuration. Then getting it in front of the right people, including Discord Server Discovery, so they find it in search.", wide: true },
       { name: "Ambassador programs", caption: "Tasks, review, one point of contact." },
       { name: "Google Sheets", caption: "Yep, I like boring things. Boring things always win, iykyk", wide: true },
       { name: "Figma", caption: "When a post needs to look considered." },
       { name: "Canva", caption: "Same day. Still on brief." },
       { name: "AI video", caption: "Short video, when the post needs to move." },
-      { name: "AI agents", caption: "Sorting and first drafts. What ships is still a decision." }
+      { name: "AI agents", caption: "Sorting and first drafts. What ships is still a decision." },
+      { name: "Article writing", caption: "A post with a beginning, a middle, and a point." },
+      { name: "Research", caption: "Who is talking, and what they actually care about." }
     ]
   },
 
   contact: {
     id: "contact",
     kicker: "contact",
-    title: "Open to work.",
-    line: "Poland, CET. Remote. Tell me the account.",
+    title: "DMs are open.",
+    line: "Write whenever. We'll agree on the price.",
     items: [
       { name: "X", caption: "@smodyyy", href: "https://x.com/smodyyy" },
       { name: "Telegram", caption: "t.me/smoooody", href: "https://t.me/smoooody" },
@@ -94,7 +100,7 @@ const SITE = {
 
   readout: {
     label: "important to read",
-    line: "And yeah, I value my reputation, so your reputation matters to me too, because my reputation depends on your reputation, and your reputation depends on my reputation..."
+    line: "I value my reputation, so your reputation matters to me too, because my reputation depends on your reputation, and your reputation depends on my reputation."
   },
 
   ui: {
