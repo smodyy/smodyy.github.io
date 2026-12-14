@@ -2,18 +2,17 @@
 // Міняйте слова в лапках. Не видаляйте коми, лапки та дужки { } [ ].
 // Після збереження на GitHub сайт оновиться приблизно за хвилину.
 //
-// Хендл X зараз kapsho_eth. Коли переїдете на @smodyyy, замініть лише xHandle.
+// Хендл X: smodyyy. Посилання збирається саме: https://x.com/smodyyy
 // Адреса сайту (GitHub) інша: https://smodyy.github.io — це поле siteUrl.
+// Бренд на сторінці лише smody. Не додавайте друге ім'я в дужках.
 
 const SITE = {
   // Адреса сайту для посилань і прев'ю. Без слеша в кінці.
   siteUrl: "https://smodyy.github.io",
 
-  // Коротке ім'я бренду в шапці.
+  // Коротке ім'я бренду в шапці і великий напис на першому екрані.
   brand: "smody",
-
-  // Велике ім'я на першому екрані. Текст у дужках стане другим рядком.
-  displayName: "smody (kapsho)",
+  displayName: "smody",
 
   // Повне ім'я, як у резюме.
   fullName: "Oleh Maksymov",
@@ -30,12 +29,12 @@ const SITE = {
   hours: "Flexible hours",
 
   // Хендл X без символу @. Сайт сам зробить посилання https://x.com/хендл
-  xHandle: "kapsho_eth",
+  xHandle: "smodyyy",
 
   // Заголовок вкладки і опис для Google. Той самий title має лишатися в index.html.
   meta: {
     title: "smody - X & community growth | web3 creator",
-    description: "Oleh Maksymov (smody / kapsho). X and community growth for web3: ghostwriting, Discord, ambassador programs, and campaign posts. Remote from Poland (CET). Open to work."
+    description: "Oleh Maksymov (smody). X and community growth for web3: ghostwriting, Discord, ambassador programs, and campaign posts. Remote from Poland (CET). Open to work."
   },
 
   // Маскот. Щоб замінити картинку, завантажте новий файл з ім'ям mascot.png.
@@ -43,33 +42,32 @@ const SITE = {
     src: "mascot.png",
     alt: "smody mascot, seen from the back in a pink shirt",
     width: 278,
-    height: 394,
-    tag: "kapsho"
+    height: 394
   },
 
   // Кнопки та контакти.
   contact: {
     xLabel: "X",
-    telegramUrl: "https://t.me/oleh26591",
+    telegramUrl: "https://t.me/smoooody",
     telegramLabel: "Telegram",
     // Юзернейм Discord. Кнопка копіює його, окремого посилання немає.
-    discord: "kapshoo",
+    discord: "smodyyy",
     discordLabel: "Discord",
     discordCopied: "Copied",
-    email: "kapshoweb3@gmail.com",
+    email: "smodycontct@gmail.com",
     emailLabel: "Email",
     cvFile: "cv.pdf",
     cvLabel: "Download CV",
     cvMeta: "PDF"
   },
 
-  // Пункти меню. href має збігатися з розділом: #about, #work, #experience, #proof, #posts, #contact.
+  // Пункти меню. href має збігатися з розділом.
   nav: [
     { label: "About", href: "#about" },
     { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
     { label: "Proof", href: "#proof" },
-    { label: "Posts", href: "#posts" },
     { label: "Contact", href: "#contact" }
   ],
 
@@ -77,7 +75,7 @@ const SITE = {
     eyebrow: "About",
     title: "The account, and the community work behind it.",
     paragraphs: [
-      "I'm Oleh Maksymov. On X I go by smody (kapsho). I'm based in Poland (CET) and I work remote, with flexible hours.",
+      "I'm Oleh Maksymov. On X I go by smody. I'm based in Poland (CET) and I work remote, with flexible hours.",
       "I run my own account end to end: the voice, a weekly content plan, analytics, and lists aimed at the right countries and niches. NFT and Solana are the focus, along with community and growth on X.",
       "From March to November 2026 I was Community Manager at Duel Duck. I handled Discord chat and ticket support, and I ran the ambassador program solo."
     ]
@@ -143,6 +141,44 @@ const SITE = {
     ]
   },
 
+  // Навички. Нова картка: скопіюйте { title, text } і вставте в items.
+  // Цей розділ замість стрічки постів. Цифри сюди не пишіть.
+  skills: {
+    eyebrow: "Skills",
+    title: "The work behind the account.",
+    hint: "Keep scrolling",
+    items: [
+      {
+        title: "Tables and tracking",
+        text: "I keep the account in a spreadsheet. Posts, replies, and which accounts are actually moving. If it is not in the table, I am guessing."
+      },
+      {
+        title: "Finding the right people",
+        text: "I track who is already in the room, then go find the ones who should be. Lists, niches, and countries. Not a random follow spree."
+      },
+      {
+        title: "Content for that audience",
+        text: "The post is written for a specific reader. NFT and Solana people, founders, the community. Not for everyone on the timeline."
+      },
+      {
+        title: "Figma and Canva",
+        text: "When a post needs a visual, I make it in Figma or Canva. On brief, and done the same day."
+      },
+      {
+        title: "AI agents",
+        text: "I use agents for the slow parts: sorting, research, a first draft. What gets posted is still my call."
+      },
+      {
+        title: "Community marketing",
+        text: "Discord, ambassadors, and the day-to-day that keeps people talking. I have run that solo."
+      },
+      {
+        title: "X growth",
+        text: "The account itself. Voice, a weekly plan, and the numbers that tell me what to post next."
+      }
+    ]
+  },
+
   // Цифри. value пишіть так, як має виглядіти на сайті: "5,146" або "~860".
   // Знак ~ на початку лишається, число плавно дораховується.
   proof: {
@@ -150,10 +186,7 @@ const SITE = {
     title: "Numbers from the account.",
     asOf: "14 Dec 2026",
     note: "Followers are the live count on 14 Dec 2026. Views, likes, and replies are the median per original post, across 71 originals from 14 Nov 2026 to 14 Dec 2026.",
-    // Кнопка, яка відкриває цифри. Самі числа лишаються в stats нижче.
     revealLabel: "see numbers",
-    // Картинка перед цифрами. Щоб замінити: завантажте новий файл у корінь
-    // репозиторію і змініть src, або замініть mascot.png, якщо лишаєте це ім'я.
     meme: {
       src: "mascot.png",
       alt: "smody mascot, seen from the back in a pink shirt",
@@ -166,74 +199,6 @@ const SITE = {
       { value: "~860", label: "Median views" },
       { value: "~84", label: "Median likes" },
       { value: "~52", label: "Median replies" }
-    ]
-  },
-
-  // Пости. Новий пост: скопіюйте один блок { ... }, вставте після нього і змініть поля.
-  // tag: "Campaign" для кампанії, або "" для звичайного поста. Не пишіть paid.
-  posts: {
-    eyebrow: "Selected posts",
-    title: "Selected posts",
-    intro: "Six posts from the account. The last one is a campaign post.",
-    openLabel: "Open on X",
-    viewsLabel: "views",
-    likesLabel: "likes",
-    repliesLabel: "replies",
-    items: [
-      {
-        title: "Born in 2005",
-        url: "https://x.com/kapsho_eth/status/2127345661053972684",
-        views: "3,949",
-        likes: "190",
-        replies: "127",
-        tag: "",
-        date: ""
-      },
-      {
-        title: "If people follow me without expecting a follow back",
-        url: "https://x.com/kapsho_eth/status/2120094460868501675",
-        views: "2,176",
-        likes: "115",
-        replies: "89",
-        tag: "",
-        date: ""
-      },
-      {
-        title: "Reading paid partnership posts",
-        url: "https://x.com/kapsho_eth/status/2119388592900325400",
-        views: "1,723",
-        likes: "103",
-        replies: "71",
-        tag: "",
-        date: ""
-      },
-      {
-        title: "Justin drama / win-posters",
-        url: "https://x.com/kapsho_eth/status/2124513243204833600",
-        views: "1,272",
-        likes: "96",
-        replies: "55",
-        tag: "",
-        date: ""
-      },
-      {
-        title: "70% of CT creators pivoted to AI",
-        url: "https://x.com/kapsho_eth/status/2127778520449622138",
-        views: "1,103",
-        likes: "87",
-        replies: "52",
-        tag: "",
-        date: ""
-      },
-      {
-        title: "MMIX Activation #1",
-        url: "https://x.com/kapsho_eth/status/2126310010586079634",
-        views: "811",
-        likes: "81",
-        replies: "45",
-        tag: "Campaign",
-        date: "27 Nov 2026"
-      }
     ]
   },
 
@@ -278,7 +243,7 @@ const SITE = {
   },
 
   footer: {
-    line: "© 2026 Oleh Maksymov"
+    line: "Oleh Maksymov"
   },
 
   // Службові підписи кнопок. Їх теж можна змінити.
@@ -287,9 +252,9 @@ const SITE = {
     menu: "Menu",
     close: "Close",
     navLabel: "Sections",
-    // Підписи курсора. Порожній рядок лишає кільце без слова.
     cursorOpen: "open",
     cursorView: "view",
-    cursorCopy: "copy"
+    cursorCopy: "copy",
+    poke: "Poke the mascot"
   }
 };
